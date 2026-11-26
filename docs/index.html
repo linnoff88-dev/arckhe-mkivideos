@@ -128,7 +128,7 @@
 <h1>Fila de Vídeos<br/><span class="acc">com IA</span></h1>
 <p class="lead">Você <b>joga o trabalho</b>, o sistema gera <b>um vídeo por vez</b>. Comandado por
     Telegram, visível num painel, e <b>host-agnóstico</b> — roda em qualquer bot ou standalone.
-    Concorrência controlada pra <b>não sobrecarregar a máquina</b>.</p>
+    Concorrência controlada pra <b>nêo sobrecarregar a máquina</b>.</p>
 <div class="hero-cta">
 <a class="btn primary" href="https://github.com/inematds/mkivideos">Ver no GitHub ↗</a>
 <a class="btn" href="#como">Como funciona ↓</a>
@@ -145,33 +145,33 @@
 <div class="sec-head">
 <div class="kick">O fluxo</div>
 <h2>Joga → enfileira → gera</h2>
-<p>Cada pedido vira um job. O worker pega um de cada vez e spawna uma sessão de agente
+<p>Cada pedido vira um job. O worker pega um de cada vez e spawna uma sessêo de agente
        autônoma que produz o vídeo de ponta a ponta.</p>
 </div>
 <div class="flow">
 <div class="step"><div class="ico">💬</div><div class="n">01</div><h3>Você joga</h3><p>Pelo Telegram (<span class="mono">/mkivideos</span>) ou direto. Vira um job na fila.</p><span class="arrow">→</span></div>
-<div class="step"><div class="ico">📋</div><div class="n">02</div><h3>Fila</h3><p>Persistente (SQLite). FIFO, <b>1 por vez</b> — não sobrecarrega.</p><span class="arrow">→</span></div>
-<div class="step"><div class="ico">🤖</div><div class="n">03</div><h3>Worker</h3><p>Spawna uma sessão Claude autônoma que roda a skill e renderiza.</p><span class="arrow">→</span></div>
+<div class="step"><div class="ico">📋</div><div class="n">02</div><h3>Fila</h3><p>Persistente (SQLite). FIFO, <b>1 por vez</b> — nêo sobrecarrega.</p><span class="arrow">→</span></div>
+<div class="step"><div class="ico">🤖</div><div class="n">03</div><h3>Worker</h3><p>Spawna uma sessêo Claude autônoma que roda a skill e renderiza.</p><span class="arrow">→</span></div>
 <div class="step"><div class="ico">🎬</div><div class="n">04</div><h3>Vídeo</h3><p>Notifica no Telegram + aparece no painel. Joga mais quando quiser.</p></div>
 </div>
 </div></section>
 <section id="recursos" style="background:rgba(29,45,68,.25);border-block:1px solid rgba(62,92,118,.35)"><div class="wrap">
 <div class="sec-head">
 <div class="kick">Por que existe</div>
-<h2>Um motor, não um silo</h2>
+<h2>Um motor, nêo um silo</h2>
 </div>
 <div class="grid">
 <div class="card"><div class="ico">⚖️</div><h3>1 por vez, de propósito</h3><p>Render de vídeo satura CPU. A fila <b>serializa</b> (concorrência = 1, FIFO) e gerencia o fluxo — você joga à vontade.</p></div>
-<div class="card"><div class="ico">🔌</div><h3>Host-agnóstico</h3><p><b>Ports &amp; adapters:</b> o núcleo não sabe qual bot/DB existe. Roda em openpcbot, openclaw, hermes… ou standalone.</p></div>
+<div class="card"><div class="ico">🔌</div><h3>Host-agnóstico</h3><p><b>Ports &amp; adapters:</b> o núcleo nêo sabe qual bot/DB existe. Roda em openpcbot, openclaw, hermes… ou standalone.</p></div>
 <div class="card"><div class="ico">📡</div><h3>Telegram + painel + CLI</h3><p>Comanda por <span class="mono">/mkivideos</span>, acompanha no dashboard <span class="mono">:3141</span>, ou roda <span class="mono">mkivideos run</span> sem bot.</p></div>
 <div class="card"><div class="ico">🧩</div><h3>Cobre o ecossistema</h3><p>explicativo · demonstrativo · cursos INEMA — e um catálogo maior de skills, motores e geradores IA.</p></div>
-<div class="card"><div class="ico">🛟</div><h3>Não trava</h3><p>Job que falha vira <span class="mono">failed</span> e a fila segue. Jobs órfãos de restart são recuperados no boot.</p></div>
+<div class="card"><div class="ico">🛟</div><h3>Nêo trava</h3><p>Job que falha vira <span class="mono">failed</span> e a fila segue. Jobs órfêos de restart sêo recuperados no boot.</p></div>
 <div class="card"><div class="ico">⚡</div><h3>Render na GPU</h3><p>HyperFrames com <span class="mono">--gpu --browser-gpu</span> (NVENC) e fallback automático pro CPU.</p></div>
 </div>
 </div></section>
 <section id="cursos"><div class="wrap">
 <div class="sec-head">
-<div class="kick">Em geração</div>
+<div class="kick">Em geraçêo</div>
 <h2>Mapa dos cursos</h2>
 <p>Cursos INEMA sendo transformados em vídeo (1 vídeo profundo por módulo). Status da fila.</p>
 </div>
@@ -195,7 +195,7 @@
 <div class="legend"><span>1/16 feito</span></div>
 </div>
 <div class="course">
-<div class="top"><h3>🚀 Imersão Vibe Coding</h3><span class="meta">6 módulos</span></div>
+<div class="top"><h3>🚀 Imersêo Vibe Coding</h3><span class="meta">6 módulos</span></div>
 <div class="desc">vb-imersao · do zero ao SaaS com IA</div>
 <div class="bar"><i class="run" style="width:16.6%"></i><i class="fail" style="width:33.2%"></i></div>
 <div class="legend">

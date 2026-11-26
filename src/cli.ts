@@ -52,7 +52,7 @@ function main(): void {
 
     case 'run': {
       const swept = store.failStaleRunning();
-      if (swept > 0) console.log(`(limpei ${swept} job(s) órfão(s) de um restart)`);
+      if (swept > 0) console.log(`(limpei ${swept} job(s) órfêo(s) de um restart)`);
 
       const concurrency = Number(optVal(rest, '--concurrency') ?? process.env.MKIVIDEOS_CONCURRENCY ?? 1) || 1;
       const renderDir = optVal(rest, '--render-dir') ?? process.env.MKIVIDEOS_RENDER_DIR ?? 'renders';

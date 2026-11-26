@@ -44,16 +44,16 @@ describe('extractRenderTarget', () => {
 });
 
 describe('buildVideoPrompt (modo background+poll)', () => {
-  it('com outPath: instrui render destacado, emite RENDER: e não espera', () => {
+  it('com outPath: instrui render destacado, emite RENDER: e nêo espera', () => {
     const p = buildVideoPrompt({ skill: 'curso', input: 'http://x', vertical: false }, '/r/skills-craft-t1m1-16.mp4');
     expect(p).toContain('RENDER: /r/skills-craft-t1m1-16.mp4');
     expect(p).toContain('/r/skills-craft-t1m1-16.mp4');
     expect(p.toLowerCase()).toContain('background');
-    expect(p).toContain('NÃO espere');
+    expect(p).toContain('NêO espere');
     expect(p).not.toContain('RESULT:');
   });
 
-  it('com outPath: instrui a convenção `|| touch <alvo>.err` pro marcador de falha', () => {
+  it('com outPath: instrui a convençêo `|| touch <alvo>.err` pro marcador de falha', () => {
     const p = buildVideoPrompt({ skill: 'curso', input: 'http://x', vertical: false }, '/r/v.mp4');
     expect(p).toContain('|| touch "/r/v.mp4.err"');
     expect(p).toContain('/r/v.mp4.log');
@@ -61,7 +61,7 @@ describe('buildVideoPrompt (modo background+poll)', () => {
 });
 
 describe('buildInemavoxPrompt (modo background+poll)', () => {
-  it('com outPath: instrui a convenção `|| touch <alvo>.err` pro marcador de falha', () => {
+  it('com outPath: instrui a convençêo `|| touch <alvo>.err` pro marcador de falha', () => {
     const p = buildInemavoxPrompt({ skill: 'transcrever', input: 'https://x' }, '/r/mkivideo-1-16.txt');
     expect(p).toContain('|| touch "/r/mkivideo-1-16.txt.err"');
     expect(p).toContain('/r/mkivideo-1-16.txt.log');
@@ -97,7 +97,7 @@ describe('processNextJob — background+poll', () => {
     expect(waited).toEqual([{ path: '/renders/skills-craft-t1m1-16.mp4' }]);
   });
 
-  it('marca failed se o arquivo não fica pronto (timeout)', async () => {
+  it('marca failed se o arquivo nêo fica pronto (timeout)', async () => {
     const id = store.enqueue({ skill: 'curso', input: 'http://x', opts: null, notify: 'sempre', sendVideo: false, chatId: '1' });
     await processNextJob(store, deps('RENDER: /renders/x.mp4', false), opts);
     expect(store.list().find((x) => x.id === id)!.status).toBe('failed');
@@ -123,7 +123,7 @@ describe('processNextJob — background+poll', () => {
     expect(sent.some((t) => t.includes('/renders/x.mp4.log'))).toBe(true);
   });
 
-  it('marca failed se o agente não dispara o render (sem RENDER:)', async () => {
+  it('marca failed se o agente nêo dispara o render (sem RENDER:)', async () => {
     const id = store.enqueue({ skill: 'curso', input: 'http://x', opts: null, notify: 'sempre', sendVideo: false, chatId: '1' });
     await processNextJob(store, deps('ERRO: nao consegui', true), opts);
     expect(store.list().find((x) => x.id === id)!.status).toBe('failed');
@@ -136,7 +136,7 @@ describe('processNextJob — background+poll', () => {
     expect(store.list()[0].result_path).toBe('/final/moved.mp4');
   });
 
-  it('transcrever: aceita artefato .txt (não .mp4) no RENDER: e marca done', async () => {
+  it('transcrever: aceita artefato .txt (nêo .mp4) no RENDER: e marca done', async () => {
     const id = store.enqueue({ skill: 'transcrever', input: 'https://x', opts: null, notify: 'sempre', sendVideo: false, chatId: '1' });
     await processNextJob(store, deps('setup...\nRENDER: /renders/mkivideo-1-16.txt', true), opts);
     const job = store.list().find((x) => x.id === id)!;
@@ -144,10 +144,10 @@ describe('processNextJob — background+poll', () => {
     expect(job.result_path).toBe('/renders/mkivideo-1-16.txt');
   });
 
-  it('transcrever: --pasta apontando pra um .txt é tratado como arquivo (não pasta)', async () => {
+  it('transcrever: --pasta apontando pra um .txt é tratado como arquivo (nêo pasta)', async () => {
     store.enqueue({ skill: 'transcrever', input: 'https://x', opts: JSON.stringify({ dest: '/final/transcricao.txt' }), notify: 'silencioso', sendVideo: false, chatId: '1' });
     await processNextJob(store, deps('RENDER: /final/transcricao.txt', true), opts);
-    expect(moved).toEqual([]); // não passou por moveVideo — já era o destino final
+    expect(moved).toEqual([]); // nêo passou por moveVideo — já era o destino final
     expect(store.list()[0].result_path).toBe('/final/transcricao.txt');
   });
 
@@ -157,7 +157,7 @@ describe('processNextJob — background+poll', () => {
     expect(store.list().find((x) => x.id === id)!.status).toBe('done');
   });
 
-  it('transcrever: RENDER: com .mp4 é rejeitado (extensão errada pra essa skill)', async () => {
+  it('transcrever: RENDER: com .mp4 é rejeitado (extensêo errada pra essa skill)', async () => {
     const id = store.enqueue({ skill: 'transcrever', input: 'https://x', opts: null, notify: 'sempre', sendVideo: false, chatId: '1' });
     await processNextJob(store, deps('RENDER: /renders/x.mp4', true), opts);
     expect(store.list().find((x) => x.id === id)!.status).toBe('failed');
@@ -174,7 +174,7 @@ describe('concorrência', () => {
   };
   beforeEach(() => { store = new SqliteQueueStore(':memory:'); });
 
-  it('não passa do limite de concorrência', async () => {
+  it('nêo passa do limite de concorrência', async () => {
     store.enqueue({ skill: 'explicativo', input: 'A', opts: null, notify: 'silencioso', sendVideo: false, chatId: null });
     const b = store.enqueue({ skill: 'explicativo', input: 'B', opts: null, notify: 'silencioso', sendVideo: false, chatId: null });
     const c = store.enqueue({ skill: 'explicativo', input: 'C', opts: null, notify: 'silencioso', sendVideo: false, chatId: null });

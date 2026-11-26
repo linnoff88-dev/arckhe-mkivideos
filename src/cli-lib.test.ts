@@ -43,7 +43,7 @@ describe('cli-lib', () => {
     it('clona um job falho num novo job queued, preservando skill/input/opts', () => {
       cmdAdd(store, 'reel /p/avatar.mp4 --vertical --pasta /lives27');
       store.markRunning(1);
-      store.markFailed(1, 'agente não disparou o render (sem RENDER:)');
+      store.markFailed(1, 'agente nêo disparou o render (sem RENDER:)');
       const msg = cmdRefazer(store, 1);
       expect(msg).toMatch(/enfileirado #2 \(reel\) — refez #1/);
       const novo = store.getNext()!;
@@ -54,7 +54,7 @@ describe('cli-lib', () => {
       expect(novo.status).toBe('queued');
     });
 
-    it('não refaz um job que ainda está na fila ou rodando', () => {
+    it('nêo refaz um job que ainda está na fila ou rodando', () => {
       cmdAdd(store, 'explicativo X');
       expect(cmdRefazer(store, 1)).toMatch(/ainda queued/);
       store.markRunning(1);
@@ -62,13 +62,13 @@ describe('cli-lib', () => {
       expect(store.list()).toHaveLength(1);
     });
 
-    it('avisa quando o id não existe', () => {
-      expect(cmdRefazer(store, 99)).toBe('#99 não existe');
+    it('avisa quando o id nêo existe', () => {
+      expect(cmdRefazer(store, 99)).toBe('#99 nêo existe');
     });
   });
 
   describe('--pasta com destino .txt (moveVideo do makeDefaultDeps)', () => {
-    it('trata caminho terminado em .txt como ARQUIVO, não diretório', async () => {
+    it('trata caminho terminado em .txt como ARQUIVO, nêo diretório', async () => {
       const os = await import('node:os');
       const fs = await import('node:fs');
       const path = await import('node:path');
@@ -100,7 +100,7 @@ describe('cli-lib', () => {
       expect(store.list()[0].status).toBe('canceled');
     });
     it('reports when it cannot cancel', () => {
-      expect(cmdCancel(store, 999)).toMatch(/não cancelei/);
+      expect(cmdCancel(store, 999)).toMatch(/nêo cancelei/);
     });
     it('rejects a non-integer id', () => {
       expect(cmdCancel(store, NaN)).toMatch(/inválido/);
@@ -140,7 +140,7 @@ describe('cli-lib', () => {
       expect(Date.now() - t0).toBeLessThan(5000);
     });
 
-    it('retorna failedMarker RÁPIDO (não espera o timeout) quando aparece <alvo>.err', async () => {
+    it('retorna failedMarker RÁPIDO (nêo espera o timeout) quando aparece <alvo>.err', async () => {
       const fs = await import('node:fs');
       fs.writeFileSync(`${target}.log`, 'linha 1\nyt-dlp: falhou ao baixar\n');
       const t0 = Date.now();
@@ -158,7 +158,7 @@ describe('cli-lib', () => {
       expect(res).toEqual({ ok: false, failedMarker: false });
     });
 
-    it('limpa um .err de uma tentativa anterior antes de começar a vigiar (não envenena o retry)', async () => {
+    it('limpa um .err de uma tentativa anterior antes de começar a vigiar (nêo envenena o retry)', async () => {
       const fs = await import('node:fs');
       fs.writeFileSync(`${target}.err`, ''); // marcador de uma falha anterior pro mesmo alvo
       setTimeout(() => fs.writeFileSync(target, 'conteudo'), 20);

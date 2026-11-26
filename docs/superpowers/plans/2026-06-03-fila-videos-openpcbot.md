@@ -4,11 +4,11 @@
 
 **Goal:** Adicionar uma fila FIFO (1 job por vez) que processa as skills de vídeo (`video-explicativo`, `videos-cursos-inema`, `video-demonstrativo`), comandada por Telegram e visível num painel, estendendo o `openpcbot`.
 
-**Architecture:** Tudo vive no repo `~/projetos/openpcbot`. Uma tabela `video_jobs` (SQLite existente) é a fila. Um worker (`video-queue.ts`) com trava de concorrência = 1 pega o próximo job e chama `runAgent()` (spawn de sessão Claude Code autônoma com as skills). Comandos `/video` e `/fila` (grammy) enfileiram/consultam; rotas Hono + página `/videos` no dashboard mostram o estado. O contrato `RESULT: <caminho>` na última linha do output do agente é como o worker captura o `.mp4` de forma determinística.
+**Architecture:** Tudo vive no repo `~/projetos/openpcbot`. Uma tabela `video_jobs` (SQLite existente) é a fila. Um worker (`video-queue.ts`) com trava de concorrência = 1 pega o próximo job e chama `runAgent()` (spawn de sessêo Claude Code autônoma com as skills). Comandos `/video` e `/fila` (grammy) enfileiram/consultam; rotas Hono + página `/videos` no dashboard mostram o estado. O contrato `RESULT: <caminho>` na última linha do output do agente é como o worker captura o `.mp4` de forma determinística.
 
 **Tech Stack:** Node 20 + TypeScript, better-sqlite3 (WAL), grammy (Telegram), Hono (dashboard), `@anthropic-ai/claude-agent-sdk` (`runAgent`), vitest.
 
-> ⚠️ **Repo de implementação:** o código deste plano é escrito em `~/projetos/openpcbot`, NÃO em `mkivideos`. O `mkivideos` guarda só o spec/plano e o README de documentação. Antes de começar: `cd ~/projetos/openpcbot`.
+> ⚠️ **Repo de implementaçêo:** o código deste plano é escrito em `~/projetos/openpcbot`, NêO em `mkivideos`. O `mkivideos` guarda só o spec/plano e o README de documentaçêo. Antes de começar: `cd ~/projetos/openpcbot`.
 
 **Spec de origem:** `docs/superpowers/specs/2026-06-03-fila-videos-openpcbot-design.md` (no repo mkivideos).
 
@@ -27,7 +27,7 @@ No `~/projetos/openpcbot`:
 - **Modify** `src/dashboard.ts` — rotas `GET /api/video-jobs`, `POST /api/video-jobs/:id/cancel`, `GET /videos`.
 - **Modify** `src/index.ts` — chamar `initVideoQueue(...)` no boot.
 
-No `~/projetos/mkivideos` (documentação, último task):
+No `~/projetos/mkivideos` (documentaçêo, último task):
 
 - **Modify** `README.md` — documentar o sistema. Commit + push para o GitHub.
 
@@ -103,7 +103,7 @@ describe('video_jobs queue', () => {
     expect(listJobs().find((j) => j.id === id)!.status).toBe('canceled');
     const running = enqueueVideoJob({ skill: 'explicativo', input: 'Y', opts: null, notify: 'sempre', sendVideo: false, chatId: '1' });
     markJobRunning(running);
-    expect(cancelJob(running)).toBe(false); // não cancela job em execução
+    expect(cancelJob(running)).toBe(false); // nêo cancela job em execuçêo
   });
 });
 ```
@@ -281,7 +281,7 @@ describe('buildVideoPrompt', () => {
     expect(p).toContain('video-explicativo');
     expect(p).toContain('Bayes');
     expect(p).toContain('RESULT:');
-    expect(p).toContain('sem pedir confirmação');
+    expect(p).toContain('sem pedir confirmaçêo');
   });
 
   it('instructs GPU render with CPU fallback', () => {
@@ -362,12 +362,12 @@ export function parseVideoCommand(raw: string): ParsedCommand {
 /** Autonomous prompt for runAgent — runs the skill end-to-end and emits RESULT:. */
 export function buildVideoPrompt(job: { skill: VideoJob['skill']; input: string; vertical: boolean }): string {
   const slug = SKILL_SLUGS[job.skill];
-  const formato = job.vertical ? 'Formato 9:16 (vertical, Shorts/Reels).' : 'Use o formato padrão da skill.';
+  const formato = job.vertical ? 'Formato 9:16 (vertical, Shorts/Reels).' : 'Use o formato padrêo da skill.';
   return [
     `Use a skill \`${slug}\` para criar um vídeo a partir de: "${job.input}".`,
     formato,
-    'Rode o fluxo COMPLETO de ponta a ponta de forma AUTÔNOMA, sem pedir confirmação de frames nem qualquer interação — assuma os defaults do usuário (PT-BR, dark premium âmbar, CTA INEMA.CLUB).',
-    // Empurra encode+rasterização pra GPU (NVENC + Chrome GPU) — a CPU está saturada pelas sessões paralelas; a captura de frames já consome CPU suficiente.
+    'Rode o fluxo COMPLETO de ponta a ponta de forma AUTÔNOMA, sem pedir confirmaçêo de frames nem qualquer interaçêo — assuma os defaults do usuário (PT-BR, dark premium âmbar, CTA INEMA.CLUB).',
+    // Empurra encode+rasterizaçêo pra GPU (NVENC + Chrome GPU) — a CPU está saturada pelas sessões paralelas; a captura de frames já consome CPU suficiente.
     'No RENDER FINAL use a GPU: `npx hyperframes render --quality high --gpu --browser-gpu` com `timeout 900`. Se o .mp4 sair vazio (GPU falhar), faça FALLBACK pro CPU: `npx hyperframes render --quality high` (sem flags de GPU).',
     'Ao terminar com sucesso, sua ÚLTIMA linha deve ser exatamente: `RESULT: <caminho absoluto do .mp4 final>`.',
     'Se falhar, sua ÚLTIMA linha deve ser: `ERRO: <motivo curto>`.',
@@ -431,7 +431,7 @@ describe('processNextJob', () => {
     markJobRunning(id); // ocupa a vaga
     const id2 = enqueueVideoJob({ skill: 'explicativo', input: 'Y', opts: null, notify: 'sempre', sendVideo: false, chatId: '1' });
     await processNextJob(deps('RESULT: /a.mp4'));
-    expect(listJobs().find((j) => j.id === id2)!.status).toBe('queued'); // não começou
+    expect(listJobs().find((j) => j.id === id2)!.status).toBe('queued'); // nêo começou
   });
 
   it('runs the next job and marks it done on RESULT', async () => {
@@ -441,7 +441,7 @@ describe('processNextJob', () => {
     expect(job.status).toBe('done');
     expect(job.result_path).toBe('/out/x.mp4');
     expect(sent.some((m) => m.includes('pronto'))).toBe(true);
-    expect(docs.length).toBe(0); // sendVideo=false → não anexa
+    expect(docs.length).toBe(0); // sendVideo=false → nêo anexa
   });
 
   it('attaches the file when send_video is set', async () => {
@@ -517,7 +517,7 @@ export async function processNextJob(deps: QueueDeps): Promise<void> {
       await deps.sendMessage(job.chat_id!, `✅ Vídeo #${job.id} pronto — ${SKILL_LABEL[job.skill]}\n${path}`);
       if (job.send_video) {
         try { await deps.sendDocument(job.chat_id!, path); }
-        catch (e) { await deps.sendMessage(job.chat_id!, `(não consegui anexar o arquivo: ${(e as Error).message})`); }
+        catch (e) { await deps.sendMessage(job.chat_id!, `(nêo consegui anexar o arquivo: ${(e as Error).message})`); }
       }
     }
   } catch (e) {
@@ -536,7 +536,7 @@ export function initVideoQueue(deps: QueueDeps): void {
 }
 ```
 
-> Nota: o `import` de `buildVideoPrompt`/`extractResultPath` é local ao módulo (mesmo arquivo), então não precisa importá-los — só os símbolos do `./db.js`. Mantenha o import de `./db.js` único no topo (mescle com o `import type { VideoJob }` já existente do Task 2, virando um import normal).
+> Nota: o `import` de `buildVideoPrompt`/`extractResultPath` é local ao módulo (mesmo arquivo), entêo nêo precisa importá-los — só os símbolos do `./db.js`. Mantenha o import de `./db.js` único no topo (mescle com o `import type { VideoJob }` já existente do Task 2, virando um import normal).
 
 - [ ] **Step 4: Rodar e confirmar que passa**
 
@@ -557,7 +557,7 @@ git commit -m "feat(video-queue): add processNextJob worker with concurrency=1 a
 Um único comando `/mkivideos` cobre tudo via subcomandos: criar vídeo, ver fila,
 cancelar e ajuda. Sem `--`, sem comando solto: `/mkivideos help` explica os parâmetros.
 
-| Forma | Ação |
+| Forma | Açêo |
 |---|---|
 | `/mkivideos explicativo <assunto>` | enfileira vídeo explicativo |
 | `/mkivideos curso <link>` | enfileira vídeo de curso INEMA |
@@ -647,9 +647,9 @@ export function mkiHelpText(): string {
     '  /mkivideos demo &lt;link do app&gt;',
     '',
     '<b>Flags (no fim):</b>',
-    '  --vertical    gera 9:16 (Shorts/Reels) em vez do padrão',
+    '  --vertical    gera 9:16 (Shorts/Reels) em vez do padrêo',
     '  --enviar      anexa o .mp4 no Telegram ao terminar',
-    '  --silencioso  não notifica; aparece só no painel',
+    '  --silencioso  nêo notifica; aparece só no painel',
     '',
     '<b>Fila:</b>',
     '  /mkivideos fila               mostra a fila',
@@ -701,7 +701,7 @@ import { parseVideoCommand, formatQueueList, mkiHelpText } from './video-queue.j
       const cancelMatch = rest.match(/^cancelar\s+(\d+)$/i);
       if (cancelMatch) {
         const ok = cancelJob(Number(cancelMatch[1]));
-        return ctx.reply(ok ? `🗑️ Job #${cancelMatch[1]} cancelado.` : `Não consegui cancelar #${cancelMatch[1]} (já rodando ou não existe).`);
+        return ctx.reply(ok ? `🗑️ Job #${cancelMatch[1]} cancelado.` : `Nêo consegui cancelar #${cancelMatch[1]} (já rodando ou nêo existe).`);
       }
       return ctx.reply(formatQueueList(listJobs()));
     }
@@ -863,7 +863,7 @@ import { InputFile } from 'grammy';
   logger.info('Video queue worker started (concorrência = 1)');
 ```
 
-(c) Adicione `runAgent` ao import de `./agent.js` (crie a linha se não existir):
+(c) Adicione `runAgent` ao import de `./agent.js` (crie a linha se nêo existir):
 
 ```ts
 import { runAgent } from './agent.js';
@@ -885,7 +885,7 @@ Expected: PASS (db + video-queue + suíte existente).
 2. No Telegram: `/video explicativo Teste de fila --silencioso` → deve responder `📥 Vídeo enfileirado #N`.
 3. `/fila` → deve listar `▶️`/`⏳ #N`.
 4. Abra `http://localhost:3141/videos?token=$DASHBOARD_TOKEN` → job aparece, status muda para `running` em até 15s.
-5. Aguarde concluir → status `done` + `result_path` preenchido (sem `--silencioso`, chega a notificação no Telegram).
+5. Aguarde concluir → status `done` + `result_path` preenchido (sem `--silencioso`, chega a notificaçêo no Telegram).
 
 - [ ] **Step 5: Commit**
 
@@ -908,13 +908,13 @@ Substitua `~/projetos/mkivideos/README.md` por:
 ```markdown
 # mkivideos
 
-Agente orquestrador para criação de vídeos em fila — integra as skills
+Agente orquestrador para criaçêo de vídeos em fila — integra as skills
 `video-explicativo`, `videos-cursos-inema` e `video-demonstrativo` numa fila
 controlada (1 por vez), comandada por Telegram e visível num painel.
 
 ## Como funciona
 
-O processamento NÃO roda neste repo — roda no **openpcbot** (DGX, sempre ligado).
+O processamento NêO roda neste repo — roda no **openpcbot** (DGX, sempre ligado).
 Este repo guarda o **design e o plano** do sistema:
 
 - Spec: `docs/superpowers/specs/2026-06-03-fila-videos-openpcbot-design.md`
@@ -926,14 +926,14 @@ Este repo guarda o **design e o plano** do sistema:
    Slash command determinístico: só insere uma linha na tabela `video_jobs`.
 2. **Fila** (`video_jobs`, SQLite do openpcbot) → FIFO, 1 job por vez.
 3. **Worker** (`video-queue.ts`) → pega o próximo job e chama `runAgent()`,
-   que spawna uma sessão Claude Code autônoma rodando a skill de ponta a ponta.
+   que spawna uma sessêo Claude Code autônoma rodando a skill de ponta a ponta.
 4. **Contrato** `RESULT: <caminho.mp4>` na última linha do agente → o worker
    captura o arquivo, marca `done` e notifica no Telegram (anexa o vídeo com `--enviar`).
 5. **Painel** → `http://localhost:3141/videos?token=...` mostra a fila em tempo real.
 
 ### Comandos Telegram
 
-| Comando | Ação |
+| Comando | Açêo |
 |---|---|
 | `/video explicativo <assunto>` | enfileira vídeo explicativo |
 | `/video curso <link>` | enfileira vídeo de curso INEMA |
@@ -964,6 +964,6 @@ Expected: push aceito em `git@github.com:inematds/mkivideos.git`.
 
 ## Self-Review (preenchido pelo autor do plano)
 
-- **Cobertura do spec:** tabela `video_jobs` (T1) ✓ · worker 1-por-vez/FIFO (T3) ✓ · prompt autônomo + `RESULT:` (T2/T3) ✓ · comandos `/video` e `/fila` + flags (T4) ✓ · painel (T5) ✓ · notificação/entrega defaults (T3) ✓ · roteamento determinístico explicado no README (T7) ✓ · backlog v2 registrado (README) ✓.
+- **Cobertura do spec:** tabela `video_jobs` (T1) ✓ · worker 1-por-vez/FIFO (T3) ✓ · prompt autônomo + `RESULT:` (T2/T3) ✓ · comandos `/video` e `/fila` + flags (T4) ✓ · painel (T5) ✓ · notificaçêo/entrega defaults (T3) ✓ · roteamento determinístico explicado no README (T7) ✓ · backlog v2 registrado (README) ✓.
 - **Placeholders:** nenhum — todo passo tem código/comando real.
 - **Consistência de tipos:** `VideoJob`, `enqueueVideoJob({...sendVideo})`, `processNextJob(QueueDeps)`, `parseVideoCommand`, `buildVideoPrompt`, `extractResultPath`, `formatQueueList` usados com as mesmas assinaturas em todas as tasks. `send_video` é `number` (0/1) no banco; a flag de entrada é `sendVideo: boolean`.

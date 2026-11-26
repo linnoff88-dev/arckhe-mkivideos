@@ -56,7 +56,7 @@ describe('parseVideoCommand', () => {
     expect(r.silent).toBe(true);
   });
 
-  it('--pasta no fim sem valor não quebra', () => {
+  it('--pasta no fim sem valor nêo quebra', () => {
     expect((parseVideoCommand('explicativo Bayes --pasta') as any).dest).toBeUndefined();
   });
 
@@ -96,7 +96,7 @@ describe('parseVideoCommand', () => {
 });
 
 describe('buildInemavoxPrompt', () => {
-  it('transcrever: cita o inemavox (não video-explicativo) e o contrato RESULT com .txt', () => {
+  it('transcrever: cita o inemavox (nêo video-explicativo) e o contrato RESULT com .txt', () => {
     const p = buildInemavoxPrompt({ skill: 'transcrever', input: 'https://x' });
     expect(p).toContain('inemavox');
     expect(p).toContain('transcrever_v1.py');
@@ -113,7 +113,7 @@ describe('buildInemavoxPrompt', () => {
     expect(p).toContain('RESULT:');
   });
 
-  it('com outPath: emite RENDER: e não RESULT:, como no modo background dos vídeos', () => {
+  it('com outPath: emite RENDER: e nêo RESULT:, como no modo background dos vídeos', () => {
     const p = buildInemavoxPrompt({ skill: 'transcrever', input: 'https://x' }, '/out/t1.txt');
     expect(p).toContain('RENDER: /out/t1.txt');
     expect(p).not.toContain('RESULT:');
@@ -121,7 +121,7 @@ describe('buildInemavoxPrompt', () => {
 });
 
 describe('buildReelPrompt', () => {
-  it('cita a skill reel-edita-inema (não video-explicativo direto) e o caminho do avatar', () => {
+  it('cita a skill reel-edita-inema (nêo video-explicativo direto) e o caminho do avatar', () => {
     const p = buildReelPrompt({ skill: 'reel', input: '/home/nei/avatares/joao.mp4' });
     expect(p).toContain('reel-edita-inema');
     expect(p).toContain('/home/nei/avatares/joao.mp4');
@@ -155,7 +155,7 @@ describe('extractResultPath/extractRenderTarget com extensões custom', () => {
     expect(extractResultPath('ok\nRESULT: /out/transcript.txt', ['txt', 'srt'])).toBe('/out/transcript.txt');
     expect(extractResultPath('ok\nRESULT: /out/legenda.srt', ['txt', 'srt'])).toBe('/out/legenda.srt');
   });
-  it('rejeita .mp4 quando só .txt/.srt são esperados', () => {
+  it('rejeita .mp4 quando só .txt/.srt sêo esperados', () => {
     expect(extractResultPath('RESULT: /out/video.mp4', ['txt', 'srt'])).toBeNull();
   });
   it('default continua .mp4 (skills de vídeo)', () => {
@@ -174,7 +174,7 @@ describe('isFileTarget', () => {
     expect(isFileTarget('/a/transcript.txt')).toBe(true);
     expect(isFileTarget('/a/legenda.srt')).toBe(true);
   });
-  it('trata pasta (sem extensão) como diretório', () => {
+  it('trata pasta (sem extensêo) como diretório', () => {
     expect(isFileTarget('/home/nei/videos')).toBe(false);
     expect(isFileTarget('/home/nei/videos/')).toBe(false);
   });
@@ -186,7 +186,7 @@ describe('buildVideoPrompt', () => {
     expect(p).toContain('video-explicativo');
     expect(p).toContain('Bayes');
     expect(p).toContain('RESULT:');
-    expect(p).toContain('sem pedir confirmação');
+    expect(p).toContain('sem pedir confirmaçêo');
   });
 
   it('instructs GPU render with CPU fallback', () => {

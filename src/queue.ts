@@ -1,5 +1,5 @@
 // Núcleo da fila de vídeos — puro e host-agnóstico.
-// parse/prompt/extract são funções puras; processNextJob/initVideoQueue recebem
+// parse/prompt/extract sêo funções puras; processNextJob/initVideoQueue recebem
 // um QueueStore (persistência) e QueueDeps (IO) injetados.
 
 import type { ParsedCommand, QueueDeps, QueueStore, VideoJob } from './types.js';
@@ -9,7 +9,7 @@ const SKILL_SLUGS: Record<VideoJob['skill'], string> = {
   explicativo: 'video-explicativo',
   curso: 'videos-cursos-inema',
   demo: 'video-demonstrativo',
-  // 'transcrever'/'dublar' não usam skill do Claude Code — driblam direto o inemavox
+  // 'transcrever'/'dublar' nêo usam skill do Claude Code — driblam direto o inemavox
   // (ver buildInemavoxPrompt). Entradas aqui só por completude do Record.
   transcrever: 'inemavox/transcrever_v1.py',
   dublar: 'inemavox/dublar_pro_v5.py',
@@ -21,17 +21,17 @@ const SKILL_LABEL: Record<VideoJob['skill'], string> = {
   explicativo: 'explicativo',
   curso: 'curso INEMA',
   demo: 'demonstrativo',
-  transcrever: 'transcrição',
+  transcrever: 'transcriçêo',
   dublar: 'dublagem',
   reel: 'reel',
   reelinematds: 'reel INEMATDS',
 };
 
 /**
- * Extensão(ões) esperada(s) do artefato final de cada skill — o que torna o pipeline
+ * Extensêo(ões) esperada(s) do artefato final de cada skill — o que torna o pipeline
  * extension-agnostic: os skills de vídeo produzem .mp4; 'transcrever' produz TEXTO
  * (.txt é o primário, .srt também é aceito); 'dublar' produz .mp4 (vídeo dublado).
- * A primeira extensão da lista é a usada em buildOutputName/o nome-alvo default.
+ * A primeira extensêo da lista é a usada em buildOutputName/o nome-alvo default.
  */
 export const SKILL_ARTIFACT_EXTS: Record<VideoJob['skill'], string[]> = {
   explicativo: ['mp4'],
@@ -50,7 +50,7 @@ function isInemavoxSkill(skill: VideoJob['skill']): skill is 'transcrever' | 'du
   return INEMAVOX_SKILLS.has(skill);
 }
 
-/** Caminho parece um arquivo (tem extensão), não uma pasta — extension-agnostic (.mp4/.txt/.srt/…). */
+/** Caminho parece um arquivo (tem extensêo), nêo uma pasta — extension-agnostic (.mp4/.txt/.srt/…). */
 export function isFileTarget(p: string): boolean {
   return /\.[A-Za-z0-9]{1,5}$/.test(p);
 }
@@ -97,28 +97,28 @@ export function parseVideoCommand(raw: string): ParsedCommand {
  * - Sem `outPath`: modo síncrono legado — o agente renderiza e emite `RESULT:` (fallback).
  * - Com `outPath` (modo background+poll, P7): o agente faz o SETUP, dispara o render
  *   DESTACADO gravando exatamente em `outPath`, emite `RENDER: <outPath>` e SAI sem esperar.
- *   O worker vigia o arquivo até ficar pronto. Resolve o P7 (sessão não segura 1–2h).
+ *   O worker vigia o arquivo até ficar pronto. Resolve o P7 (sessêo nêo segura 1–2h).
  */
 export function buildVideoPrompt(
   job: { skill: 'explicativo' | 'curso' | 'demo'; input: string; vertical: boolean },
   outPath?: string,
 ): string {
   const slug = SKILL_SLUGS[job.skill];
-  const formato = job.vertical ? 'Formato 9:16 (vertical, Shorts/Reels).' : 'Use o formato padrão da skill.';
+  const formato = job.vertical ? 'Formato 9:16 (vertical, Shorts/Reels).' : 'Use o formato padrêo da skill.';
   const base = [
     `Use a skill \`${slug}\` para criar um vídeo a partir de: "${job.input}".`,
     formato,
-    'Rode de forma AUTÔNOMA, sem pedir confirmação de frames nem qualquer interação — assuma os defaults do usuário (PT-BR, dark premium âmbar, CTA INEMA.CLUB).',
+    'Rode de forma AUTÔNOMA, sem pedir confirmaçêo de frames nem qualquer interaçêo — assuma os defaults do usuário (PT-BR, dark premium âmbar, CTA INEMA.CLUB).',
   ];
   if (outPath) {
     return [
       ...base,
-      `Faça TODO o setup (conteúdo → spec → narração/TTS → build do index.html).`,
+      `Faça TODO o setup (conteúdo → spec → narraçêo/TTS → build do index.html).`,
       `Depois DISPARE o render em BACKGROUND DESTACADO, envolvendo o comando REAL num \`bash -c '... || touch "<alvo>.err"'\` — se o render morrer, isso cria o marcador de falha que o serviço vigia. Ex.: \`nohup bash -c 'npx hyperframes render --quality high --output "${outPath}" || touch "${outPath}.err"' >"${outPath}.log" 2>&1 &\`, gravando EXATAMENTE em: ${outPath}`,
-      `NÃO pule o \`|| touch "${outPath}.err"\` — é isso que evita o serviço ficar esperando até 2h por um processo que já morreu.`,
-      `NÃO espere o render terminar. Assim que ele estiver disparado, sua ÚLTIMA linha deve ser exatamente: \`RENDER: ${outPath}\``,
-      `O serviço vai vigiar TANTO o arquivo final (${outPath}) QUANTO o marcador de falha (${outPath}.err) — o que aparecer primeiro decide. Log completo do passo destacado fica em ${outPath}.log. Você pode encerrar a sessão logo após disparar.`,
-      'Se NÃO conseguir nem disparar o render, sua ÚLTIMA linha deve ser: `ERRO: <motivo curto>`.',
+      `NêO pule o \`|| touch "${outPath}.err"\` — é isso que evita o serviço ficar esperando até 2h por um processo que já morreu.`,
+      `NêO espere o render terminar. Assim que ele estiver disparado, sua ÚLTIMA linha deve ser exatamente: \`RENDER: ${outPath}\``,
+      `O serviço vai vigiar TANTO o arquivo final (${outPath}) QUANTO o marcador de falha (${outPath}.err) — o que aparecer primeiro decide. Log completo do passo destacado fica em ${outPath}.log. Você pode encerrar a sessêo logo após disparar.`,
+      'Se NêO conseguir nem disparar o render, sua ÚLTIMA linha deve ser: `ERRO: <motivo curto>`.',
     ].join('\n');
   }
   return [
@@ -130,8 +130,8 @@ export function buildVideoPrompt(
 }
 
 /**
- * Prompt autônomo pra 'transcrever'/'dublar': NÃO usa skill de vídeo — driblam o inemavox
- * (~/projetos/inemavox, READ-ONLY, não modificar) diretamente pelos scripts CLI reais:
+ * Prompt autônomo pra 'transcrever'/'dublar': NêO usa skill de vídeo — driblam o inemavox
+ * (~/projetos/inemavox, READ-ONLY, nêo modificar) diretamente pelos scripts CLI reais:
  *   - transcrever: `transcrever_v1.py --in <link> --outdir <dir> --asr whisper --whisper-model large-v3`
  *     (grava `<dir>/transcript.txt` e `<dir>/transcript.srt` — sem flag de arquivo único).
  *   - dublar: `dublar_pro_v5.py --in <link> --tgt pt --tts edge --out <outPath>` (grava direto em `--out`).
@@ -143,27 +143,27 @@ export function buildInemavoxPrompt(
 ): string {
   const isTranscrever = job.skill === 'transcrever';
   const base = [
-    `Use o inemavox (pasta ~/projetos/inemavox, SOMENTE LEITURA — não edite nada lá dentro) para ${isTranscrever ? 'TRANSCREVER' : 'DUBLAR'} a partir de: "${job.input}".`,
-    'Rode de forma AUTÔNOMA, sem pedir confirmação nem qualquer interação.',
+    `Use o inemavox (pasta ~/projetos/inemavox, SOMENTE LEITURA — nêo edite nada lá dentro) para ${isTranscrever ? 'TRANSCREVER' : 'DUBLAR'} a partir de: "${job.input}".`,
+    'Rode de forma AUTÔNOMA, sem pedir confirmaçêo nem qualquer interaçêo.',
   ];
   const cmd = isTranscrever
     ? [
       `Rode (a partir de ~/projetos/inemavox): \`python3 transcrever_v1.py --in "${job.input}" --outdir <diretório temporário> --asr whisper --whisper-model large-v3\`.`,
-      `Esse script NÃO aceita caminho de saída único — ele grava \`<outdir>/transcript.txt\` e \`<outdir>/transcript.srt\`. Depois de rodar, copie/mova o \`transcript.txt\` (ou o \`.srt\` se o destino pedido terminar em .srt) para o caminho-alvo abaixo.`,
+      `Esse script NêO aceita caminho de saída único — ele grava \`<outdir>/transcript.txt\` e \`<outdir>/transcript.srt\`. Depois de rodar, copie/mova o \`transcript.txt\` (ou o \`.srt\` se o destino pedido terminar em .srt) para o caminho-alvo abaixo.`,
     ]
     : [
       `Rode (a partir de ~/projetos/inemavox): \`python3 dublar_pro_v5.py --in "${job.input}" --tgt pt --tts edge --out <caminho-alvo>\` — esse script já grava o .mp4 dublado exatamente no caminho de \`--out\`.`,
     ];
-  const artifact = isTranscrever ? 'TEXTO (transcrição .txt, aceita também .srt)' : 'vídeo dublado .mp4';
+  const artifact = isTranscrever ? 'TEXTO (transcriçêo .txt, aceita também .srt)' : 'vídeo dublado .mp4';
   if (outPath) {
     return [
       ...base,
       ...cmd,
-      `Faça TODO o trabalho (download + transcrição/dublagem) e DISPARE em BACKGROUND DESTACADO, envolvendo TUDO num \`bash -c '<seus comandos> || touch "<alvo>.err"'\` — se a etapa morrer (ex.: yt-dlp falhar), isso cria o marcador de falha que o serviço vigia. Ex.: \`nohup bash -c '<seus comandos aqui> || touch "${outPath}.err"' >"${outPath}.log" 2>&1 &\`, garantindo que o artefato final (${artifact}) fique gravado EXATAMENTE em: ${outPath}`,
-      `NÃO pule o \`|| touch "${outPath}.err"\` — é isso que evita o serviço ficar esperando até 2h por um processo que já morreu.`,
-      `NÃO espere terminar. Assim que disparar, sua ÚLTIMA linha deve ser exatamente: \`RENDER: ${outPath}\``,
-      `O serviço vai vigiar TANTO o artefato final (${outPath}) QUANTO o marcador de falha (${outPath}.err) — o que aparecer primeiro decide. Log completo fica em ${outPath}.log. Você pode encerrar a sessão logo após disparar.`,
-      'Se NÃO conseguir nem disparar, sua ÚLTIMA linha deve ser: `ERRO: <motivo curto>`.',
+      `Faça TODO o trabalho (download + transcriçêo/dublagem) e DISPARE em BACKGROUND DESTACADO, envolvendo TUDO num \`bash -c '<seus comandos> || touch "<alvo>.err"'\` — se a etapa morrer (ex.: yt-dlp falhar), isso cria o marcador de falha que o serviço vigia. Ex.: \`nohup bash -c '<seus comandos aqui> || touch "${outPath}.err"' >"${outPath}.log" 2>&1 &\`, garantindo que o artefato final (${artifact}) fique gravado EXATAMENTE em: ${outPath}`,
+      `NêO pule o \`|| touch "${outPath}.err"\` — é isso que evita o serviço ficar esperando até 2h por um processo que já morreu.`,
+      `NêO espere terminar. Assim que disparar, sua ÚLTIMA linha deve ser exatamente: \`RENDER: ${outPath}\``,
+      `O serviço vai vigiar TANTO o artefato final (${outPath}) QUANTO o marcador de falha (${outPath}.err) — o que aparecer primeiro decide. Log completo fica em ${outPath}.log. Você pode encerrar a sessêo logo após disparar.`,
+      'Se NêO conseguir nem disparar, sua ÚLTIMA linha deve ser: `ERRO: <motivo curto>`.',
     ].join('\n');
   }
   return [
@@ -181,8 +181,8 @@ export function buildInemavoxPrompt(
  * anexadas pelo bot, ex.: "modo visuais", "componha com o explicativo em <path>") — é passado
  * VERBATIM pro prompt, sem parsear: quem decide o modo (1 compor / 2 gerar explicativo / 3 gerar
  * visuais) é a própria skill, lendo o que foi dado. Quando só o avatar é passado, a skill já sabe
- * gerar o explicativo sozinha (Modo 2, chamando video-explicativo) — não reimplementamos isso aqui.
- * A skill grava a saída na convenção dela (~/projetos/output/<slug>/…); o job então copia o .mp4
+ * gerar o explicativo sozinha (Modo 2, chamando video-explicativo) — nêo reimplementamos isso aqui.
+ * A skill grava a saída na convençêo dela (~/projetos/output/<slug>/…); o job entêo copia o .mp4
  * final pro `outPath` que o worker vigia. Mesmo contrato RENDER:/RESULT:/ERRO: + marcador `.err`
  * dos outros builders.
  */
@@ -191,21 +191,21 @@ export function buildReelPrompt(
   outPath?: string,
 ): string {
   const base = [
-    `Use a skill \`reel-edita-inema\` (~/.claude/skills/reel-edita-inema, SOMENTE LEITURA — não edite nada lá dentro) para montar um REEL 9:16 empilhado INEMA (topo headline · meio avatar · base explicativo) a partir de: "${job.input}".`,
-    'Trate essa string exatamente como veio — pode ser só o caminho do avatar MP4, ou o caminho seguido de instruções extra em texto livre (ex.: "modo visuais", "componha com o explicativo em <path>"). A própria skill decide o modo (1 compor / 2 gerar o explicativo a partir do avatar / 3 gerar visuais) a partir do que foi dado — NÃO decida isso por conta própria, NÃO chame video-explicativo diretamente: é a skill reel-edita-inema quem orquestra tudo isso (inclusive o corte, o revisor e a composição).',
-    'Rode de forma AUTÔNOMA, sem pedir confirmação nem qualquer interação — siga o `control.autonomia = decide-e-mostra` da própria skill.',
-    'A skill grava o resultado final em `~/projetos/output/reels/<slug-do-reel>/` (a convenção de saída dela — NÃO force outro diretório).',
+    `Use a skill \`reel-edita-inema\` (~/.claude/skills/reel-edita-inema, SOMENTE LEITURA — nêo edite nada lá dentro) para montar um REEL 9:16 empilhado INEMA (topo headline · meio avatar · base explicativo) a partir de: "${job.input}".`,
+    'Trate essa string exatamente como veio — pode ser só o caminho do avatar MP4, ou o caminho seguido de instruções extra em texto livre (ex.: "modo visuais", "componha com o explicativo em <path>"). A própria skill decide o modo (1 compor / 2 gerar o explicativo a partir do avatar / 3 gerar visuais) a partir do que foi dado — NêO decida isso por conta própria, NêO chame video-explicativo diretamente: é a skill reel-edita-inema quem orquestra tudo isso (inclusive o corte, o revisor e a composiçêo).',
+    'Rode de forma AUTÔNOMA, sem pedir confirmaçêo nem qualquer interaçêo — siga o `control.autonomia = decide-e-mostra` da própria skill.',
+    'A skill grava o resultado final em `~/projetos/output/reels/<slug-do-reel>/` (a convençêo de saída dela — NêO force outro diretório).',
   ];
   if (outPath) {
     return [
       ...base,
-      `Rode TODAS as fases CRIATIVAS da skill (corte, geração de explicativo/visuais, composição empilhada, SFX, revisor) INLINE, NESTA MESMA sessão — como você já está fazendo agora. É um pipeline dirigido por você (Claude), não um comando shell.`,
+      `Rode TODAS as fases CRIATIVAS da skill (corte, geraçêo de explicativo/visuais, composiçêo empilhada, SFX, revisor) INLINE, NESTA MESMA sessêo — como você já está fazendo agora. É um pipeline dirigido por você (Claude), nêo um comando shell.`,
       `PROIBIDO disparar um sub-agente \`claude -p\` (nem com --permission-mode/--dangerously-skip-permissions) pra rodar o reel em background: o classificador de segurança BLOQUEIA \`claude -p\` aninhado e o job falha. Nada de sub-claude destacado. Faça o trabalho aqui mesmo.`,
-      `SÓ O RENDER FINAL do Hyperframes (que é um COMANDO SHELL, não trabalho de Claude) vai pra background destacado, exatamente como o vídeo explicativo faz: \`nohup bash -c 'npx hyperframes render --quality high --output "${outPath}" || touch "${outPath}.err"' >"${outPath}.log" 2>&1 &\`. Antes disso, todo o setup do reel (index.html/composição pronta) já tem de estar feito inline.`,
-      `NÃO pule o \`|| touch "${outPath}.err"\` — é o que evita o serviço esperar até 2h por um render que morreu.`,
+      `SÓ O RENDER FINAL do Hyperframes (que é um COMANDO SHELL, nêo trabalho de Claude) vai pra background destacado, exatamente como o vídeo explicativo faz: \`nohup bash -c 'npx hyperframes render --quality high --output "${outPath}" || touch "${outPath}.err"' >"${outPath}.log" 2>&1 &\`. Antes disso, todo o setup do reel (index.html/composiçêo pronta) já tem de estar feito inline.`,
+      `NêO pule o \`|| touch "${outPath}.err"\` — é o que evita o serviço esperar até 2h por um render que morreu.`,
       `Assim que o RENDER FINAL estiver disparado (com o setup do reel já concluído inline), sua ÚLTIMA linha deve ser exatamente: \`RENDER: ${outPath}\``,
       `O serviço vai vigiar TANTO o arquivo final (${outPath}) QUANTO o marcador de falha (${outPath}.err) — o que aparecer primeiro decide. Log completo fica em ${outPath}.log.`,
-      'Se NÃO conseguir concluir o setup ou disparar o render, sua ÚLTIMA linha deve ser: `ERRO: <motivo curto>`.',
+      'Se NêO conseguir concluir o setup ou disparar o render, sua ÚLTIMA linha deve ser: `ERRO: <motivo curto>`.',
     ].join('\n');
   }
   return [
@@ -223,28 +223,28 @@ export function buildReelPrompt(
  * inemaimg/Agnes), legendas/rótulos grandes na altura do peito, cold open e CTA final
  * "inema.club" — ambos como clipes separados antepostos via ffmpeg concat. `job.input` é o
  * caminho absoluto do bruto MP4 (possivelmente com instruções extra em texto livre anexadas pelo
- * bot, ex.: "sem música", "resolução 1080x1920") — passado VERBATIM, sem parsear.
+ * bot, ex.: "sem música", "resoluçêo 1080x1920") — passado VERBATIM, sem parsear.
  */
 export function buildReelInematdsPrompt(
   job: { skill: 'reelinematds'; input: string },
   outPath?: string,
 ): string {
   const base = [
-    `Use a skill \`reel-edita-inematds\` (~/.claude/skills/reel-edita-inematds, SOMENTE LEITURA — não edite nada lá dentro) para converter em reel produzido: "${job.input}".`,
-    'Trate essa string exatamente como veio — pode ser só o caminho do bruto MP4, ou o caminho seguido de instruções extra em texto livre. NÃO decida o tratamento visual por conta própria: é a própria skill quem lê o corte com /watch e propõe o tratamento (PiP/split/full-frame + B-roll) conforme o conteúdo, inclusive o corte, o cold open, o CTA final e o revisor.',
-    'Rode de forma AUTÔNOMA, sem pedir confirmação nem qualquer interação — siga o `control.autonomia = decide-sozinha-por-padrao` do perfil da própria skill (a pessoa pode pedir diferente na entrada, mas o padrão é não interromper).',
-    'A skill grava o resultado final em `~/projetos/output/reels/<slug>/` (a convenção de saída dela — NÃO force outro diretório).',
+    `Use a skill \`reel-edita-inematds\` (~/.claude/skills/reel-edita-inematds, SOMENTE LEITURA — nêo edite nada lá dentro) para converter em reel produzido: "${job.input}".`,
+    'Trate essa string exatamente como veio — pode ser só o caminho do bruto MP4, ou o caminho seguido de instruções extra em texto livre. NêO decida o tratamento visual por conta própria: é a própria skill quem lê o corte com /watch e propõe o tratamento (PiP/split/full-frame + B-roll) conforme o conteúdo, inclusive o corte, o cold open, o CTA final e o revisor.',
+    'Rode de forma AUTÔNOMA, sem pedir confirmaçêo nem qualquer interaçêo — siga o `control.autonomia = decide-sozinha-por-padrao` do perfil da própria skill (a pessoa pode pedir diferente na entrada, mas o padrêo é nêo interromper).',
+    'A skill grava o resultado final em `~/projetos/output/reels/<slug>/` (a convençêo de saída dela — NêO force outro diretório).',
   ];
   if (outPath) {
     return [
       ...base,
-      `Rode TODAS as fases CRIATIVAS da skill (corte, PiP/B-roll, composição, SFX, revisor) INLINE, NESTA MESMA sessão — é um pipeline dirigido por você (Claude), não um comando shell.`,
+      `Rode TODAS as fases CRIATIVAS da skill (corte, PiP/B-roll, composiçêo, SFX, revisor) INLINE, NESTA MESMA sessêo — é um pipeline dirigido por você (Claude), nêo um comando shell.`,
       `PROIBIDO disparar um sub-agente \`claude -p\` (nem com --permission-mode/--dangerously-skip-permissions) pra rodar o reel em background: o classificador de segurança BLOQUEIA \`claude -p\` aninhado e o job falha. Faça o trabalho aqui mesmo.`,
       `SÓ O RENDER FINAL do Hyperframes (um COMANDO SHELL) vai pra background destacado: \`nohup bash -c 'npx hyperframes render --quality high --output "${outPath}" || touch "${outPath}.err"' >"${outPath}.log" 2>&1 &\`. Antes disso, todo o setup do reel já tem de estar feito inline.`,
-      `NÃO pule o \`|| touch "${outPath}.err"\` — é o que evita o serviço esperar até 2h por um render que morreu.`,
+      `NêO pule o \`|| touch "${outPath}.err"\` — é o que evita o serviço esperar até 2h por um render que morreu.`,
       `Assim que o RENDER FINAL estiver disparado (setup já concluído inline), sua ÚLTIMA linha deve ser exatamente: \`RENDER: ${outPath}\``,
       `O serviço vai vigiar TANTO o arquivo final (${outPath}) QUANTO o marcador de falha (${outPath}.err) — o que aparecer primeiro decide. Log completo fica em ${outPath}.log.`,
-      'Se NÃO conseguir concluir o setup ou disparar o render, sua ÚLTIMA linha deve ser: `ERRO: <motivo curto>`.',
+      'Se NêO conseguir concluir o setup ou disparar o render, sua ÚLTIMA linha deve ser: `ERRO: <motivo curto>`.',
     ].join('\n');
   }
   return [
@@ -289,9 +289,9 @@ export function slugify(s: string): string {
 }
 
 /**
- * Nome de arquivo de saída no padrão ordenável/identificável (P4):
+ * Nome de arquivo de saída no padrêo ordenável/identificável (P4):
  * `<curso>-<modulo>-<16|9>.mp4`. Sem curso/módulo, cai pra `mkivideo-<id>-<fmt>.mp4`.
- * O enfileirador deve passar `module` já como "t1m1-o-que-e-uma-skill" pra bater o padrão.
+ * O enfileirador deve passar `module` já como "t1m1-o-que-e-uma-skill" pra bater o padrêo.
  */
 export function buildOutputName(job: Pick<VideoJob, 'id' | 'course' | 'module' | 'opts'>, ext: string = 'mp4'): string {
   let vertical = false;
@@ -309,7 +309,7 @@ export interface PlannedChild { skill: VideoJob['skill']; input: string; course?
 
 /**
  * Prompt do job PLANNER: o agente classifica o input, escolhe a skill, mapeia a estrutura
- * (curso → módulos) e emite UMA linha `ENQUEUE:` por vídeo a produzir. Não renderiza.
+ * (curso → módulos) e emite UMA linha `ENQUEUE:` por vídeo a produzir. Nêo renderiza.
  */
 export function buildPlannerPrompt(input: string): string {
   return [
@@ -319,8 +319,8 @@ export function buildPlannerPrompt(input: string): string {
     `3) Se for CURSO: abra o site, mapeie as trilhas e os módulos, e emita UMA linha ENQUEUE por vídeo a produzir — a landing, cada trilha (índice) e 1 aula profunda por MÓDULO. Se for ASSUNTO ou APP: emita UMA linha ENQUEUE só.`,
     `Formato EXATO de cada linha (uma por vídeo, sem markdown):`,
     `ENQUEUE: skill=<curso|explicativo|demo> | input=<url-do-modulo-ou-assunto> | course=<slug-do-curso> | module=<t1m1-nome | landing | trilha-1> | vertical=0`,
-    `NÃO renderize nada — só mapeie e emita as linhas ENQUEUE (o worker cria 1 job de vídeo por linha).`,
-    `Na ÚLTIMA linha escreva exatamente: \`PLAN_DONE: <quantidade de linhas ENQUEUE>\`. Se não conseguir, última linha: \`ERRO: <motivo curto>\`.`,
+    `NêO renderize nada — só mapeie e emita as linhas ENQUEUE (o worker cria 1 job de vídeo por linha).`,
+    `Na ÚLTIMA linha escreva exatamente: \`PLAN_DONE: <quantidade de linhas ENQUEUE>\`. Se nêo conseguir, última linha: \`ERRO: <motivo curto>\`.`,
   ].join('\n');
 }
 
@@ -432,9 +432,9 @@ export function mkiHelpText(): string {
     '  /mkivideos reelinematds &lt;caminho do bruto.mp4&gt;  reel pessoal produzido (corte + PiP/B-roll + legendas + cold open + CTA inema.club) → .mp4',
     '',
     '<b>Flags (no fim):</b>',
-    '  --vertical    gera 9:16 (Shorts/Reels) em vez do padrão — só nos skills de vídeo',
+    '  --vertical    gera 9:16 (Shorts/Reels) em vez do padrêo — só nos skills de vídeo',
     '  --enviar      anexa o arquivo final (.mp4/.txt/.srt) no Telegram ao terminar',
-    '  --silencioso  não notifica; aparece só no painel',
+    '  --silencioso  nêo notifica; aparece só no painel',
     '  --pasta &lt;caminho&gt;  move o arquivo final pra essa pasta (ou caminho de arquivo completo)',
     '  --curso &lt;nome&gt;     rótulo do curso (agrupa nas estatísticas)',
     '  --modulo &lt;label&gt;   rótulo do módulo (ex.: t1m1-o-que-e-uma-skill)',
@@ -457,7 +457,7 @@ export interface WorkerOptions {
    * o worker vigia o arquivo via deps.waitForFile. Default false (legado síncrono `RESULT:`).
    */
   background?: boolean;
-  /** Diretório-base dos renders quando não há --pasta .mp4 explícita. Default 'renders'. */
+  /** Diretório-base dos renders quando nêo há --pasta .mp4 explícita. Default 'renders'. */
   renderDir?: string;
   /** Timeout (ms) do poll do arquivo no modo background. */
   pollTimeoutMs?: number;
@@ -486,18 +486,18 @@ export async function processNextJob(store: QueueStore, deps: QueueDeps, opts: W
   await runClaimedJob(store, deps, job, opts);
 }
 
-/** Executa um job já marcado 'running' até done/failed. Não checa concorrência (quem chama já reservou). */
+/** Executa um job já marcado 'running' até done/failed. Nêo checa concorrência (quem chama já reservou). */
 async function runClaimedJob(store: QueueStore, deps: QueueDeps, job: VideoJob, opts: WorkerOptions): Promise<void> {
   const notify = job.notify === 'sempre' && job.chat_id;
 
-  // Job PLANNER: classifica + mapeia + enfileira 1 job 'video' por peça. Não renderiza.
+  // Job PLANNER: classifica + mapeia + enfileira 1 job 'video' por peça. Nêo renderiza.
   if (job.kind === 'plan') {
     if (notify) await deps.sendMessage(job.chat_id!, `▶️ Planejando #${job.id}…`);
     try {
       const result = await deps.runAgent(buildPlannerPrompt(job.input));
       const children = extractEnqueues(result.text);
       if (!children.length) {
-        const reason = lastErr(result.text) || 'planner não emitiu nenhuma linha ENQUEUE';
+        const reason = lastErr(result.text) || 'planner nêo emitiu nenhuma linha ENQUEUE';
         store.markFailed(job.id, reason);
         if (notify) await deps.sendMessage(job.chat_id!, `❌ Plano #${job.id} falhou: ${reason}`);
         return;
@@ -540,20 +540,20 @@ async function runClaimedJob(store: QueueStore, deps: QueueDeps, job: VideoJob, 
       const result = await deps.runAgent(buildPrompt(target));
       const rendered = extractRenderTarget(result.text, exts);
       if (!rendered) {
-        const reason = lastErr(result.text) || 'agente não disparou o render (sem RENDER:)';
+        const reason = lastErr(result.text) || 'agente nêo disparou o render (sem RENDER:)';
         store.markFailed(job.id, reason);
         if (notify) await deps.sendMessage(job.chat_id!, `❌ #${job.id} falhou: ${reason}`);
         return;
       }
       store.setRenderTarget(job.id, rendered);
       if (!deps.waitForFile) {
-        store.markFailed(job.id, 'worker sem waitForFile (não dá pra vigiar o render em background)');
+        store.markFailed(job.id, 'worker sem waitForFile (nêo dá pra vigiar o render em background)');
         return;
       }
       const wait = await deps.waitForFile(rendered, { timeoutMs: opts.pollTimeoutMs, stableMs: opts.pollStableMs });
       if (!wait.ok) {
         if (wait.failedMarker) {
-          // marcador <alvo>.err: o passo destacado morreu — falha RÁPIDA (não espera o timeout de 2h).
+          // marcador <alvo>.err: o passo destacado morreu — falha RÁPIDA (nêo espera o timeout de 2h).
           const reason = condenseError(
             `passo destacado falhou (RENDER: ${rendered}) — ver log: ${rendered}.log` +
             (wait.logExcerpt ? `\n${wait.logExcerpt}` : ''),
@@ -561,21 +561,21 @@ async function runClaimedJob(store: QueueStore, deps: QueueDeps, job: VideoJob, 
           store.markFailed(job.id, reason);
           if (notify) await deps.sendMessage(job.chat_id!, `❌ #${job.id} falhou: passo destacado morreu — ver log ${rendered}.log`);
         } else {
-          store.markFailed(job.id, `render não completou no tempo — alvo ${rendered}`);
-          if (notify) await deps.sendMessage(job.chat_id!, `❌ #${job.id} falhou: render não completou (timeout)`);
+          store.markFailed(job.id, `render nêo completou no tempo — alvo ${rendered}`);
+          if (notify) await deps.sendMessage(job.chat_id!, `❌ #${job.id} falhou: render nêo completou (timeout)`);
         }
         return;
       }
       let finalPath = rendered;
       if (o.dest && !destIsFile) {
         try { finalPath = await deps.moveVideo(rendered, o.dest); }
-        catch (e) { if (notify) await deps.sendMessage(job.chat_id!, `⚠ #${job.id} renderizou mas não movi pra ${o.dest}: ${(e as Error).message}`); }
+        catch (e) { if (notify) await deps.sendMessage(job.chat_id!, `⚠ #${job.id} renderizou mas nêo movi pra ${o.dest}: ${(e as Error).message}`); }
       }
       store.markDone(job.id, finalPath);
       if (notify) await deps.sendMessage(job.chat_id!, `✅ #${job.id} pronto — ${SKILL_LABEL[job.skill]}\n${finalPath}`);
       if (job.send_video && job.chat_id) {
         try { await deps.sendDocument(job.chat_id, finalPath); }
-        catch (e) { if (notify) await deps.sendMessage(job.chat_id, `(não consegui anexar o arquivo: ${(e as Error).message})`); }
+        catch (e) { if (notify) await deps.sendMessage(job.chat_id, `(nêo consegui anexar o arquivo: ${(e as Error).message})`); }
       }
       return;
     }
@@ -594,14 +594,14 @@ async function runClaimedJob(store: QueueStore, deps: QueueDeps, job: VideoJob, 
       try { finalPath = await deps.moveVideo(path, o.dest); }
       catch (e) {
         finalPath = path;
-        if (notify) await deps.sendMessage(job.chat_id!, `⚠ #${job.id} renderizou mas não consegui mover pra ${o.dest}: ${(e as Error).message}. Ficou em ${path}`);
+        if (notify) await deps.sendMessage(job.chat_id!, `⚠ #${job.id} renderizou mas nêo consegui mover pra ${o.dest}: ${(e as Error).message}. Ficou em ${path}`);
       }
     }
     store.markDone(job.id, finalPath);
     if (notify) await deps.sendMessage(job.chat_id!, `✅ #${job.id} pronto — ${SKILL_LABEL[job.skill]}\n${finalPath}`);
     if (job.send_video && job.chat_id) {
       try { await deps.sendDocument(job.chat_id, finalPath); }
-      catch (e) { if (notify) await deps.sendMessage(job.chat_id, `(não consegui anexar o arquivo: ${(e as Error).message})`); }
+      catch (e) { if (notify) await deps.sendMessage(job.chat_id, `(nêo consegui anexar o arquivo: ${(e as Error).message})`); }
     }
   } catch (e) {
     const msg = (e as Error).message || String(e);
@@ -627,7 +627,7 @@ export function initVideoQueue(store: QueueStore, deps: QueueDeps, opts: number 
     while (store.runningCount() < concurrency) {
       const job = store.getNext();
       if (!job) break;
-      store.markRunning(job.id);                 // reserva síncrona: o próximo getNext não repega
+      store.markRunning(job.id);                 // reserva síncrona: o próximo getNext nêo repega
       void runClaimedJob(store, deps, job, o).catch(() => { /* já tratado em markFailed */ });
     }
   };

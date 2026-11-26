@@ -46,7 +46,7 @@ export function cmdFila(store: QueueStore): string {
 /** `mkivideos cancelar <id>` → cancela um job que ainda espera. */
 export function cmdCancel(store: QueueStore, id: number): string {
   if (!Number.isInteger(id)) return 'erro: id inválido';
-  return store.cancel(id) ? `cancelado #${id}` : `não cancelei #${id} (já rodando ou não existe)`;
+  return store.cancel(id) ? `cancelado #${id}` : `nêo cancelei #${id} (já rodando ou nêo existe)`;
 }
 
 const fmtDur = (s: number | null): string => {
@@ -78,7 +78,7 @@ export function cmdStats(store: QueueStore): string {
 export function cmdStatus(store: QueueStore, id: number): string {
   if (!Number.isInteger(id)) return 'erro: id inválido';
   const j = store.list(10000).find((x) => x.id === id);
-  if (!j) return `#${id} não existe`;
+  if (!j) return `#${id} nêo existe`;
   const parts = [`#${j.id} [${j.status}] ${j.skill}`];
   if (j.course) parts.push(`curso=${j.course}`);
   if (j.module) parts.push(`módulo=${j.module}`);
@@ -89,7 +89,7 @@ export function cmdStatus(store: QueueStore, id: number): string {
   return parts.join(' · ');
 }
 
-/** `mkivideos get <id>` → só o caminho do .mp4 (vazio se não pronto). */
+/** `mkivideos get <id>` → só o caminho do .mp4 (vazio se nêo pronto). */
 export function cmdGet(store: QueueStore, id: number): string {
   const j = store.list(10000).find((x) => x.id === id);
   return j?.result_path ?? '';
@@ -101,8 +101,8 @@ export function cmdGet(store: QueueStore, id: number): string {
 export function cmdRefazer(store: QueueStore, id: number): string {
   if (!Number.isInteger(id)) return 'erro: id inválido';
   const j = store.list(100000).find((x) => x.id === id);
-  if (!j) return `#${id} não existe`;
-  if (j.status === 'queued' || j.status === 'running') return `não refiz #${id} (ainda ${j.status})`;
+  if (!j) return `#${id} nêo existe`;
+  if (j.status === 'queued' || j.status === 'running') return `nêo refiz #${id} (ainda ${j.status})`;
   const newId = store.enqueue({
     skill: j.skill, input: j.input, opts: j.opts,
     notify: j.notify, sendVideo: Boolean(j.send_video), chatId: j.chat_id,
@@ -120,14 +120,14 @@ export function optVal(tokens: string[], name: string): string | undefined {
 /**
  * Espera um arquivo existir e estabilizar (tamanho parado), com timeout. Pro modo background+poll.
  *
- * Também vigia o marcador de falha `<p>.err` (convenção: o prompt dispara o comando real como
+ * Também vigia o marcador de falha `<p>.err` (convençêo: o prompt dispara o comando real como
  * `<cmd> || touch "<p>.err"`) — se ele aparecer ANTES do alvo, o passo destacado morreu e a
  * gente falha NA HORA em vez de esperar o timeout inteiro (até 2h de espera cega, o bug real
  * que motivou isso: um `transcrever_v1.py` que crashava ~10s depois de disparado). O timeout
  * continua sendo o backstop pro caso "vivo mas pendurado".
  *
  * Limpa qualquer `.err` de uma tentativa anterior pro MESMO alvo antes de começar a vigiar —
- * um marcador velho não pode envenenar uma espera nova (retry com o mesmo `outPath`).
+ * um marcador velho nêo pode envenenar uma espera nova (retry com o mesmo `outPath`).
  */
 export async function waitForFile(
   p: string,
@@ -138,7 +138,7 @@ export async function waitForFile(
   const pollMs = opts.pollMs ?? 5_000;
   const errPath = `${p}.err`;
   const logPath = `${p}.log`;
-  try { fs.unlinkSync(errPath); } catch { /* não existia — ok */ }
+  try { fs.unlinkSync(errPath); } catch { /* nêo existia — ok */ }
 
   const deadline = Date.now() + timeoutMs;
   let lastSize = -1;
@@ -199,7 +199,7 @@ export function usage(): string {
     '  mkivideos fila',
     '  mkivideos stats                            # status + por curso (X/Y) + ETA',
     '  mkivideos status <id>                      # detalhe de um job',
-    '  mkivideos get <id>                         # só o caminho do .mp4 (vazio se não pronto)',
+    '  mkivideos get <id>                         # só o caminho do .mp4 (vazio se nêo pronto)',
     '  mkivideos cancelar <id>',
     '  mkivideos run [--port <n>] [--token <t>] [--concurrency <n>] [--render-dir <dir>]   # daemon (background+poll) + dashboard',
     '',

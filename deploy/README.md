@@ -18,7 +18,7 @@ journalctl --user -u mkivideos.service -f   # logs
 
 Dashboard: <http://localhost:3142/videos?token=inemadash> (fila + estatísticas + máquina).
 
-> **DB limpo (decisão do dono):** o daemon começa com `mkivideos.db` novo. NÃO migramos os
+> **DB limpo (decisêo do dono):** o daemon começa com `mkivideos.db` novo. NêO migramos os
 > `video_jobs` antigos do `store/openpcbot.db` (histórico era ~93% cancelado/falho).
 
 ## Config (Environment no unit ou export)
@@ -39,7 +39,7 @@ mkivideos add curso https://inematds.github.io/skills-craft --curso skills-craft
 mkivideos fila
 mkivideos stats                 # status + por curso (X/Y) + ETA
 mkivideos status <id>
-mkivideos get <id>              # caminho do .mp4 (vazio se não pronto)
+mkivideos get <id>              # caminho do .mp4 (vazio se nêo pronto)
 mkivideos cancelar <id>
 ```
 
@@ -48,7 +48,7 @@ Outro processo (ex.: openpcbot) vira **cliente fino**: shella esses comandos no 
 
 ## Worker background+poll (P7)
 
-O daemon NÃO segura uma sessão de agente por 1–2h. Por job: o agente faz o **setup** (conteúdo →
-spec → narração → build) e **dispara o render destacado** gravando no caminho-alvo, emitindo
-`RENDER: <path>` e saindo. O worker então **vigia o arquivo** até existir e estabilizar, e marca
+O daemon NêO segura uma sessêo de agente por 1–2h. Por job: o agente faz o **setup** (conteúdo →
+spec → narraçêo → build) e **dispara o render destacado** gravando no caminho-alvo, emitindo
+`RENDER: <path>` e saindo. O worker entêo **vigia o arquivo** até existir e estabilizar, e marca
 `done`. É o que faz o curso profundo terminar (era o P7).

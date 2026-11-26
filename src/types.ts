@@ -1,6 +1,6 @@
 // Contratos do motor de fila — host-agnósticos (ports & adapters).
 // Um host (openpcbot, openclaw, hermes…) implementa QueueStore + QueueDeps;
-// o motor (parse/prompt/worker) não sabe qual bot, DB ou transporte existe.
+// o motor (parse/prompt/worker) nêo sabe qual bot, DB ou transporte existe.
 
 export interface VideoJob {
   id: number;
@@ -22,7 +22,7 @@ export interface VideoJob {
   /**
    * 'video' = produz 1 vídeo (default, modelo 1 job = 1 render).
    * 'plan'  = job PLANNER: o agente classifica o input, escolhe a skill, mapeia a estrutura
-   *           (ex.: curso → módulos) e ENFILEIRA 1 job 'video' por peça. Não renderiza nada.
+   *           (ex.: curso → módulos) e ENFILEIRA 1 job 'video' por peça. Nêo renderiza nada.
    *           Resolve o "manda a URL do curso e esquece" sem cair no P7 (1 job = 1 etapa).
    */
   kind: 'video' | 'plan';
@@ -96,7 +96,7 @@ export interface QueueStore {
   getNext(): VideoJob | null;
   /** Primeiro job 'running' (compat; com concorrência >1 prefira listRunning). */
   getRunning(): VideoJob | null;
-  /** Quantos jobs estão 'running' agora (trava de concorrência). */
+  /** Quantos jobs estêo 'running' agora (trava de concorrência). */
   runningCount(): number;
   /** Todos os jobs 'running' (pra painel processando×espera). */
   listRunning(): VideoJob[];
@@ -110,7 +110,7 @@ export interface QueueStore {
   list(limit?: number): VideoJob[];
   /** Estatísticas agregadas (status, por curso, médias). */
   stats(): QueueStats;
-  /** No boot: marca jobs 'running' órfãos (crash/restart) como 'failed'. Retorna quantos. */
+  /** No boot: marca jobs 'running' órfêos (crash/restart) como 'failed'. Retorna quantos. */
   failStaleRunning(): number;
 }
 
@@ -118,7 +118,7 @@ export interface QueueStore {
  * Resultado de `waitForFile` — distingue os 3 desfechos do modo background+poll:
  *   - `ok: true`                        → arquivo alvo apareceu e estabilizou (sucesso).
  *   - `ok: false, failedMarker: true`   → apareceu o marcador `<alvo>.err` ANTES do alvo:
- *     o passo destacado morreu (crash, comando falhou) — falha RÁPIDA, não espera o timeout.
+ *     o passo destacado morreu (crash, comando falhou) — falha RÁPIDA, nêo espera o timeout.
  *   - `ok: false, failedMarker: false`  → nem alvo nem marcador apareceram até o timeout
  *     (processo pendurado mas vivo, ou lento demais) — o backstop de sempre.
  */
@@ -140,7 +140,7 @@ export interface QueueDeps {
   /**
    * Modo background+poll (P7): espera o arquivo de render existir e estabilizar
    * (tamanho parado por alguns segundos), OU o marcador de falha `<path>.err` aparecer
-   * (o prompt do agente dispara o comando real como `<cmd> || touch "<path>.err"`, então
+   * (o prompt do agente dispara o comando real como `<cmd> || touch "<path>.err"`, entêo
    * um `.err` significa que o passo destacado morreu — falha rápida em vez de esperar o
    * timeout inteiro). Default implementado no host; em testes é injetado.
    */

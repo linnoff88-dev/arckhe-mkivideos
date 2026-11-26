@@ -7,7 +7,7 @@ import os from 'node:os';
 
 import type { QueueStore } from './types.js';
 
-/** Snapshot da máquina (CPU/load/RAM) pro painel de operação (P6). */
+/** Snapshot da máquina (CPU/load/RAM) pro painel de operaçêo (P6). */
 export interface MachineInfo {
   cpus: number;
   load1: number;
@@ -140,7 +140,7 @@ export interface DashboardServerOptions {
 /**
  * Servidor HTTP standalone (sem deps): serve `/videos`, `GET /api/video-jobs`,
  * `GET /api/stats`, `POST /api/video-jobs/:id/cancel`. Retorna o http.Server (chame
- * .listen se não passar `port`). Hosts com framework próprio podem usar só o HTML.
+ * .listen se nêo passar `port`). Hosts com framework próprio podem usar só o HTML.
  */
 export function createDashboardServer(store: QueueStore, opts: DashboardServerOptions = {}): http.Server {
   const token = opts.token ?? '';

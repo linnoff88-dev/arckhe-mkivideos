@@ -4,7 +4,7 @@ import { SqliteQueueStore, condenseError } from './sqlite-store.js';
 
 describe('condenseError', () => {
   // O erro real do execFile: "Command failed: <comando>\n<stderr>". O comando é o prompt
-  // inteiro do agente, então cortar o começo descartava justamente o stderr (a causa).
+  // inteiro do agente, entêo cortar o começo descartava justamente o stderr (a causa).
   const promptEcho = 'Command failed: claude -p Use a skill `video-explicativo` ' + 'blá '.repeat(700);
   const stderr = 'Error: usage limit reached, retry after 3600s';
 
@@ -96,7 +96,7 @@ describe('SqliteQueueStore', () => {
     expect(store.cancel(running)).toBe(false);
   });
 
-  it('markFailed guarda a CAUSA de um erro gigante do execFile (regressão: job 48)', () => {
+  it('markFailed guarda a CAUSA de um erro gigante do execFile (regressêo: job 48)', () => {
     // Reproduz o formato real que quebrou o diagnóstico: o prompt do agente ocupava
     // sozinho os 500 chars do corte antigo, e o stderr era descartado.
     const id = store.enqueue({ skill: 'explicativo', input: 'X', opts: null, notify: 'sempre', sendVideo: false, chatId: '1' });

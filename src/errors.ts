@@ -1,6 +1,6 @@
 // Utilitário puro de tratamento de erro — sem dependências de host (SQLite, fs, etc.)
 // pra poder ser usado tanto pelo store (sqlite-store.ts) quanto pelo motor (queue.ts)
-// sem o motor "puro" arrastar a implementação do SQLite junto.
+// sem o motor "puro" arrastar a implementaçêo do SQLite junto.
 
 /**
  * Condensa a mensagem de erro pra caber num campo limitado SEM perder a causa.

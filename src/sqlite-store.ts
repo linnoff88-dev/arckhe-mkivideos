@@ -1,5 +1,5 @@
 // Store SQLite default — implementa QueueStore com better-sqlite3.
-// Usado no modo standalone (rodar a fila sem bot) ou por hosts que não tenham
+// Usado no modo standalone (rodar a fila sem bot) ou por hosts que nêo tenham
 // um DB próprio. Hosts com SQLite próprio (ex.: openpcbot) podem implementar
 // QueueStore sobre o banco deles em vez de usar este.
 
@@ -57,7 +57,7 @@ export class SqliteQueueStore implements QueueStore {
     }
   }
 
-  /** Acesso ao Database cru (migrações/integração). */
+  /** Acesso ao Database cru (migrações/integraçêo). */
   get raw(): Database.Database {
     return this.db;
   }

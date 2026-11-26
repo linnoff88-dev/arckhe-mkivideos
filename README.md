@@ -1,4 +1,4 @@
-﻿# mkivideos
+ï»¿# mkivideos
 
 <div align="center">
   <img src="capa/logo.svg" alt="Arckhé AI" height="48" />
@@ -6,197 +6,197 @@
 </div>
 
 
-**ServiÃ§o/biblioteca portÃ¡vel de fila de vÃ­deos** â€” enfileira e processa a criaÃ§Ã£o de vÃ­deos
-(skills `video-explicativo`, `videos-cursos-inema`, `video-demonstrativo`), com notificaÃ§Ã£o,
-**estatÃ­sticas** e painel. Dois modos:
+**ServiêÂ§o/biblioteca portêÂ¡vel de fila de vêÂ­deos** ê¢â¬â enfileira e processa a criaêÂ§êÂ£o de vêÂ­deos
+(skills `video-explicativo`, `videos-cursos-inema`, `video-demonstrativo`), com notificaêÂ§êÂ£o,
+**estatêÂ­sticas** e painel. Dois modos:
 
-1. **ServiÃ§o autÃ´nomo (recomendado)** â€” daemon systemd prÃ³prio (banco, worker, dashboard).
-   Outros serviÃ§os (openpcbot, openclaw, hermesâ€¦) viram **clientes finos**: sÃ³ **submetem** job
-   e **consultam** a fila, via **CLI** (v1) ou **HTTP** (v2). NÃ£o carregam o motor. Ver [deploy/](deploy/README.md).
-2. **Biblioteca embutida** â€” host-agnÃ³stico (ports & adapters): roda dentro do processo do host
+1. **ServiêÂ§o autêÂ´nomo (recomendado)** ê¢â¬â daemon systemd prêÂ³prio (banco, worker, dashboard).
+   Outros serviêÂ§os (openpcbot, openclaw, hermesê¢â¬Â¦) viram **clientes finos**: sêÂ³ **submetem** job
+   e **consultam** a fila, via **CLI** (v1) ou **HTTP** (v2). NêÂ£o carregam o motor. Ver [deploy/](deploy/README.md).
+2. **Biblioteca embutida** ê¢â¬â host-agnêÂ³stico (ports & adapters): roda dentro do processo do host
    implementando `QueueStore` + `QueueDeps`. (Modo legado; o openpcbot migrou pro modo 1.)
 
-> Por que existe: render de vÃ­deo (HyperFrames/FFmpeg + captura de frames no Chrome) satura CPU.
-> A fila **serializa** o disparo (concorrÃªncia configurÃ¡vel, default 1) â€” vocÃª comanda, ela controla.
+> Por que existe: render de vêÂ­deo (HyperFrames/FFmpeg + captura de frames no Chrome) satura CPU.
+> A fila **serializa** o disparo (concorrêÂªncia configurêÂ¡vel, default 1) ê¢â¬â vocêÂª comanda, ela controla.
 >
-> **Worker background+poll (P7):** vÃ­deo profundo de curso = pipeline de 1â€“2h. Uma sessÃ£o de agente
-> nÃ£o segura isso. Por job, o agente faz o **setup** e **dispara o render destacado** (emite `RENDER:`)
-> e sai; o worker **vigia o arquivo** atÃ© ficar pronto. Ã‰ o que faz curso profundo **terminar** de verdade.
+> **Worker background+poll (P7):** vêÂ­deo profundo de curso = pipeline de 1ê¢â¬â2h. Uma sessêÂ£o de agente
+> nêÂ£o segura isso. Por job, o agente faz o **setup** e **dispara o render destacado** (emite `RENDER:`)
+> e sai; o worker **vigia o arquivo** atêÂ© ficar pronto. êâ° o que faz curso profundo **terminar** de verdade.
 
-> ðŸ“š **Ecossistema:** a fila cobre 3 skills, mas o universo de criaÃ§Ã£o de vÃ­deo Ã© grande â€”
+> ê°Å¸âÅ¡ **Ecossistema:** a fila cobre 3 skills, mas o universo de criaêÂ§êÂ£o de vêÂ­deo êÂ© grande ê¢â¬â
 > **skills** (explicativo, demo, cursos, plan-editor, mdd, pixflow, remotion, 3d-animation,
-> videoprodutorâ€¦), **motores** (HyperFrames, Remotion, pixflow, FFmpeg), **geradores IA**
-> (cloud: Seedance/Kling/Runway/Veo/Luma/Sora Â· local: **SkyReels V3**), **infra DGX**
-> (**VideosDGX**) e **apoio** (TTS inemavox/Kokoro/ElevenLabs Â· imagem flux2-klein/NanoBanana).
-> CatÃ¡logo completo em **[docs/ecossistema-video.md](docs/ecossistema-video.md)** â€” referÃªncia
+> videoprodutorê¢â¬Â¦), **motores** (HyperFrames, Remotion, pixflow, FFmpeg), **geradores IA**
+> (cloud: Seedance/Kling/Runway/Veo/Luma/Sora êÂ· local: **SkyReels V3**), **infra DGX**
+> (**VideosDGX**) e **apoio** (TTS inemavox/Kokoro/ElevenLabs êÂ· imagem flux2-klein/NanoBanana).
+> CatêÂ¡logo completo em **[docs/ecossistema-video.md](docs/ecossistema-video.md)** ê¢â¬â referêÂªncia
 > para qualquer hub/UI/fila unificada.
 
 ---
 
 ## Skill, agente ou worker?
 
-**Ã‰ um worker (serviÃ§o/daemon) â€” nÃ£o Ã© skill nem agente.** No sentido de IA, o mkivideos fica
-*fora* da camada inteligente: Ã© cÃ³digo determinÃ­stico (Node/TypeScript) rodando como daemon
+**êâ° um worker (serviêÂ§o/daemon) ê¢â¬â nêÂ£o êÂ© skill nem agente.** No sentido de IA, o mkivideos fica
+*fora* da camada inteligente: êÂ© cêÂ³digo determinêÂ­stico (Node/TypeScript) rodando como daemon
 systemd.
 
-| Categoria | Ã‰? | Por quÃª |
+| Categoria | êâ°? | Por quêÂª |
 |---|---|---|
-| **Skill** | âŒ | NÃ£o Ã© um pacote de instruÃ§Ãµes em `~/.claude/skills/`. Ele *nomeia* skills no prompt, mas nÃ£o Ã© uma. |
-| **Agente** | âŒ | NÃ£o tem raciocÃ­nio, contexto nem LLM. "O host nÃ£o tem janela de contexto, Ã© sÃ³ cÃ³digo." |
-| **Worker / serviÃ§o** | âœ… | Daemon systemd (`mkivideos.service`): fila SQLite + loop de tick + spawn de processo. Puro cÃ³digo. |
+| **Skill** | ê¢ÂÅ | NêÂ£o êÂ© um pacote de instruêÂ§êÂµes em `~/.claude/skills/`. Ele *nomeia* skills no prompt, mas nêÂ£o êÂ© uma. |
+| **Agente** | ê¢ÂÅ | NêÂ£o tem raciocêÂ­nio, contexto nem LLM. "O host nêÂ£o tem janela de contexto, êÂ© sêÂ³ cêÂ³digo." |
+| **Worker / serviêÂ§o** | ê¢Åâ¦ | Daemon systemd (`mkivideos.service`): fila SQLite + loop de tick + spawn de processo. Puro cêÂ³digo. |
 
-Ele **invoca** agentes (cada job dispara um `claude -p`, uma sessÃ£o-agente isolada), que por
+Ele **invoca** agentes (cada job dispara um `claude -p`, uma sessêÂ£o-agente isolada), que por
 sua vez **executam** uma skill. A hierarquia:
 
 ```
-mkivideos            â† WORKER (daemon, cÃ³digo, sem IA)
-   â””â”€ claude -p      â† AGENTE (sessÃ£o Claude isolada, com contexto prÃ³prio)
-         â””â”€ skill    â† SKILL (video-explicativo, reel-edita-inemaâ€¦) que o agente executa
+mkivideos            ê¢â Â WORKER (daemon, cêÂ³digo, sem IA)
+   ê¢ââê¢ââ¬ claude -p      ê¢â Â AGENTE (sessêÂ£o Claude isolada, com contexto prêÂ³prio)
+         ê¢ââê¢ââ¬ skill    ê¢â Â SKILL (video-explicativo, reel-edita-inemaê¢â¬Â¦) que o agente executa
 ```
 
-Ou seja: **um worker que despacha agentes, que por sua vez rodam skills.** Ã‰ a camada de
-infra/orquestraÃ§Ã£o, nÃ£o a de inteligÃªncia.
+Ou seja: **um worker que despacha agentes, que por sua vez rodam skills.** êâ° a camada de
+infra/orquestraêÂ§êÂ£o, nêÂ£o a de inteligêÂªncia.
 
 ---
 
 ## O que ele faz (os 4 verbos)
 
-O mkivideos Ã© **sÃ³ um orquestrador de fila**. Ele **nÃ£o gera vÃ­deo, nÃ£o renderiza e nÃ£o
-conhece skill nenhuma** alÃ©m do nome que costura no prompt â€” zero IA no host ("o host nÃ£o
-tem janela de contexto, Ã© sÃ³ cÃ³digo: fila + tick"). Toda a inteligÃªncia mora nas skills
-executadas por um `claude -p` isolado por job. A funÃ§Ã£o do serviÃ§o se resume a 4 verbos:
+O mkivideos êÂ© **sêÂ³ um orquestrador de fila**. Ele **nêÂ£o gera vêÂ­deo, nêÂ£o renderiza e nêÂ£o
+conhece skill nenhuma** alêÂ©m do nome que costura no prompt ê¢â¬â zero IA no host ("o host nêÂ£o
+tem janela de contexto, êÂ© sêÂ³ cêÂ³digo: fila + tick"). Toda a inteligêÂªncia mora nas skills
+executadas por um `claude -p` isolado por job. A funêÂ§êÂ£o do serviêÂ§o se resume a 4 verbos:
 
 ### 1. Enfileirar
 Registra o job na tabela `video_jobs` do SQLite (fonte da verdade). Grava tudo que define
-**o quÃª** e **pra quem**: `kind` (explicativo/curso/demo/transcrever/dublar/reel/reelinematds),
+**o quêÂª** e **pra quem**: `kind` (explicativo/curso/demo/transcrever/dublar/reel/reelinematds),
 `input` (assunto ou link), destino (`dest`/`--pasta`), `chat_id`, e as flags `notify` e
-`send_video` (`--enviar`). O host sÃ³ **submete** â€” determinÃ­stico, sem IA. Entra como `queued`.
-Comandos: `mkivideos add â€¦`, e o `mkivideos plan <url>` que quebra um curso em N jobs.
+`send_video` (`--enviar`). O host sêÂ³ **submete** ê¢â¬â determinêÂ­stico, sem IA. Entra como `queued`.
+Comandos: `mkivideos add ê¢â¬Â¦`, e o `mkivideos plan <url>` que quebra um curso em N jobs.
 
 ### 2. Escalonar
-Um **tick a cada 15s** varre a fila e reivindica o prÃ³ximo `queued`, respeitando a
-**concorrÃªncia** (FIFO, default 1 â€” sÃ³ pega um novo se nenhum estiver `running`). Ã‰ o que
-**serializa o disparo** e evita saturar a CPU com dois renders simultÃ¢neos. Cada job vira
-um processo isolado; um nÃ£o vaza no contexto do outro.
+Um **tick a cada 15s** varre a fila e reivindica o prêÂ³ximo `queued`, respeitando a
+**concorrêÂªncia** (FIFO, default 1 ê¢â¬â sêÂ³ pega um novo se nenhum estiver `running`). êâ° o que
+**serializa o disparo** e evita saturar a CPU com dois renders simultêÂ¢neos. Cada job vira
+um processo isolado; um nêÂ£o vaza no contexto do outro.
 
 ### 3. Disparar
 Monta o **prompt** pelo *builder* correspondente ao `kind` (`buildVideoPrompt` /
 `buildInemavoxPrompt` / `buildReelPrompt` / `buildReelInematdsPrompt`), embutindo no texto o
-nome da skill-destino (ex.: `` Use a skill `video-explicativo`â€¦ ``). Spawna
-`claude -p` (`runAgent`) â€” uma sessÃ£o Claude autÃ´noma, de contexto prÃ³prio e descartÃ¡vel, que
-roda a skill ponta-a-ponta. Como render de curso leva 1â€“2h e uma sessÃ£o nÃ£o segura isso, o
+nome da skill-destino (ex.: `` Use a skill `video-explicativo`ê¢â¬Â¦ ``). Spawna
+`claude -p` (`runAgent`) ê¢â¬â uma sessêÂ£o Claude autêÂ´noma, de contexto prêÂ³prio e descartêÂ¡vel, que
+roda a skill ponta-a-ponta. Como render de curso leva 1ê¢â¬â2h e uma sessêÂ£o nêÂ£o segura isso, o
 agente faz o **setup**, **dispara o render em background destacado** (emite `RENDER:`) e sai;
-o worker entÃ£o **vigia o arquivo** (`waitForFile`) atÃ© o `.mp4` ficar pronto, o marcador
+o worker entêÂ£o **vigia o arquivo** (`waitForFile`) atêÂ© o `.mp4` ficar pronto, o marcador
 `.err` aparecer, ou estourar o timeout (2h).
 
 ### 4. Entregar / registrar
-Ao ver o `RESULT:`/arquivo pronto, fecha o job por atÃ© 4 canais:
-- **Banco** â€” `markDone(id, result_path)` (ou `markFailed(id, motivo)`). Canal canÃ´nico: quem
+Ao ver o `RESULT:`/arquivo pronto, fecha o job por atêÂ© 4 canais:
+- **Banco** ê¢â¬â `markDone(id, result_path)` (ou `markFailed(id, motivo)`). Canal canêÂ´nico: quem
   enfileirou **puxa** o resultado por polling (`mkivideos get/status/stats`, dashboard `/videos`).
-- **Mover** â€” se `--pasta`, `moveVideo` leva o artefato pra pasta/arquivo que o solicitante vigia.
-- **Notificar** â€” se `notify=sempre` + `chat_id`, `sendMessage` avisa no Telegram (console no standalone).
-- **Anexar** â€” se `--enviar` + `chat_id`, `sendDocument` manda o prÃ³prio `.mp4`/`.txt`/`.srt`.
+- **Mover** ê¢â¬â se `--pasta`, `moveVideo` leva o artefato pra pasta/arquivo que o solicitante vigia.
+- **Notificar** ê¢â¬â se `notify=sempre` + `chat_id`, `sendMessage` avisa no Telegram (console no standalone).
+- **Anexar** ê¢â¬â se `--enviar` + `chat_id`, `sendDocument` manda o prêÂ³prio `.mp4`/`.txt`/`.srt`.
 
 > Em resumo: **fila persistente + agendador + spawn de agente + entrega do resultado.** Um
-> "queue/cron manager" especializado em despachar jobs de vÃ­deo para sessÃµes Claude isoladas.
+> "queue/cron manager" especializado em despachar jobs de vêÂ­deo para sessêÂµes Claude isoladas.
 
 ---
 
-## Ãndice
+## êÂndice
 
 - [Skill, agente ou worker?](#skill-agente-ou-worker)
 - [O que ele faz (os 4 verbos)](#o-que-ele-faz-os-4-verbos)
-- [Como funciona (visÃ£o geral)](#como-funciona-visÃ£o-geral)
+- [Como funciona (visêÂ£o geral)](#como-funciona-visêÂ£o-geral)
 - [Arquitetura: ports & adapters](#arquitetura-ports--adapters)
-- [InstalaÃ§Ã£o](#instalaÃ§Ã£o)
+- [InstalaêÂ§êÂ£o](#instalaêÂ§êÂ£o)
 - [Uso como biblioteca (dentro de um bot)](#uso-como-biblioteca-dentro-de-um-bot)
 - [Uso standalone (sem bot)](#uso-standalone-sem-bot)
-- [Dashboard portÃ¡vel](#dashboard-portÃ¡vel)
+- [Dashboard portêÂ¡vel](#dashboard-portêÂ¡vel)
 - [API](#api)
 - [O contrato `RESULT:`](#o-contrato-result)
 - [Comandos `/mkivideos` (no host Telegram)](#comandos-mkivideos-no-host-telegram)
-- [Como outros serviÃ§os usam (integraÃ§Ã£o)](#como-outros-serviÃ§os-usam-integraÃ§Ã£o)
+- [Como outros serviêÂ§os usam (integraêÂ§êÂ£o)](#como-outros-serviêÂ§os-usam-integraêÂ§êÂ£o)
 - [Render na GPU](#render-na-gpu)
 - [Desenvolvimento](#desenvolvimento)
 - [Status e backlog](#status-e-backlog)
 
 ---
 
-## Como funciona (visÃ£o geral)
+## Como funciona (visêÂ£o geral)
 
 ```
-[VocÃª no Telegram]  /mkivideos explicativo "Teorema de Bayes" --enviar
-        â”‚  (o host registra o comando â€” determinÃ­stico, sem IA)
-        â–¼
-[ QueueStore ]  â† a fila persistente (tabela video_jobs)
-        â–²
-        â”‚  tick a cada 15s (concorrÃªncia = 1)
-[ processNextJob ]  â† o worker (deste pacote)
-        â”‚  monta o prompt e chama runAgent()
-        â–¼
-[ runAgent ]  â† o host spawna uma sessÃ£o Claude Code AUTÃ”NOMA, isolada,
-        â”‚        com janela de contexto prÃ³pria, que roda a skill ponta-a-ponta
-        â–¼
+[VocêÂª no Telegram]  /mkivideos explicativo "Teorema de Bayes" --enviar
+        ê¢ââ  (o host registra o comando ê¢â¬â determinêÂ­stico, sem IA)
+        ê¢âÂ¼
+[ QueueStore ]  ê¢â Â a fila persistente (tabela video_jobs)
+        ê¢âÂ²
+        ê¢ââ  tick a cada 15s (concorrêÂªncia = 1)
+[ processNextJob ]  ê¢â Â o worker (deste pacote)
+        ê¢ââ  monta o prompt e chama runAgent()
+        ê¢âÂ¼
+[ runAgent ]  ê¢â Â o host spawna uma sessêÂ£o Claude Code AUTêâNOMA, isolada,
+        ê¢ââ        com janela de contexto prêÂ³pria, que roda a skill ponta-a-ponta
+        ê¢âÂ¼
 output do agente termina com:  RESULT: /caminho/do/video.mp4
-        â”‚  o worker captura o caminho (determinÃ­stico)
-        â–¼
-markDone â†’ notifica no Telegram â†’ (--enviar) anexa o .mp4 â†’ (--pasta) move pra lÃ¡
+        ê¢ââ  o worker captura o caminho (determinêÂ­stico)
+        ê¢âÂ¼
+markDone ê¢â â notifica no Telegram ê¢â â (--enviar) anexa o .mp4 ê¢â â (--pasta) move pra lêÂ¡
 ```
 
 Pontos-chave:
 
-- **ConcorrÃªncia = 1, FIFO.** O worker sÃ³ pega um job novo se nenhum estiver `running`.
+- **ConcorrêÂªncia = 1, FIFO.** O worker sêÂ³ pega um job novo se nenhum estiver `running`.
 - **Cada job roda isolado.** `runAgent` spawna um subprocesso Claude Code com **contexto
-  prÃ³prio e descartÃ¡vel** â€” nÃ£o polui nem acumula no contexto do bot. Um job nÃ£o vaza no outro.
-- **O host nÃ£o tem "janela de contexto".** Ã‰ sÃ³ cÃ³digo (fila + tick). Quem gasta contexto
-  Ã© o subprocesso daquele job, que nasce e morre com ele.
+  prêÂ³prio e descartêÂ¡vel** ê¢â¬â nêÂ£o polui nem acumula no contexto do bot. Um job nêÂ£o vaza no outro.
+- **O host nêÂ£o tem "janela de contexto".** êâ° sêÂ³ cêÂ³digo (fila + tick). Quem gasta contexto
+  êÂ© o subprocesso daquele job, que nasce e morre com ele.
 
 ---
 
 ## Arquitetura: ports & adapters
 
-O **nÃºcleo** (parse, prompt, worker) nÃ£o sabe qual bot, banco ou transporte existe.
+O **nêÂºcleo** (parse, prompt, worker) nêÂ£o sabe qual bot, banco ou transporte existe.
 Ele fala com o mundo por **duas portas** que o host implementa:
 
-| Porta | O que Ã© | Quem implementa |
+| Porta | O que êÂ© | Quem implementa |
 |---|---|---|
-| **`QueueStore`** | persistÃªncia da fila (enqueue, getNext, getRunning, markDoneâ€¦) | o host (sobre seu DB) â€” ou o `SqliteQueueStore` que vem aqui |
-| **`QueueDeps`** | IO (runAgent, sendMessage, sendDocument, moveVideo) | o host (Telegram, Claude SDK, fsâ€¦) |
+| **`QueueStore`** | persistêÂªncia da fila (enqueue, getNext, getRunning, markDoneê¢â¬Â¦) | o host (sobre seu DB) ê¢â¬â ou o `SqliteQueueStore` que vem aqui |
+| **`QueueDeps`** | IO (runAgent, sendMessage, sendDocument, moveVideo) | o host (Telegram, Claude SDK, fsê¢â¬Â¦) |
 
 ```
-        â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ mkivideos (motor) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
-        â”‚  parseVideoCommand Â· buildVideoPrompt Â· extractResultPath â”‚
-        â”‚  formatQueueList Â· mkiHelpText Â· processNextJob Â· initâ€¦   â”‚
-        â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
-                        â”‚ usa                    â”‚ usa
-                 â”Œâ”€â”€â”€â”€â”€â”€â–¼â”€â”€â”€â”€â”€â”€â”          â”Œâ”€â”€â”€â”€â”€â”€â”€â–¼â”€â”€â”€â”€â”€â”€â”€â”€â”
-                 â”‚ QueueStore  â”‚          â”‚   QueueDeps    â”‚   â† portas (interfaces)
-                 â””â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”˜          â””â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”˜
+        ê¢âÅê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ mkivideos (motor) ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢âÂ
+        ê¢ââ  parseVideoCommand êÂ· buildVideoPrompt êÂ· extractResultPath ê¢ââ
+        ê¢ââ  formatQueueList êÂ· mkiHelpText êÂ· processNextJob êÂ· initê¢â¬Â¦   ê¢ââ
+        ê¢ââê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢âÂ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢âÂ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢âË
+                        ê¢ââ usa                    ê¢ââ usa
+                 ê¢âÅê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢âÂ¼ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢âÂ          ê¢âÅê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢âÂ¼ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢âÂ
+                 ê¢ââ QueueStore  ê¢ââ          ê¢ââ   QueueDeps    ê¢ââ   ê¢â Â portas (interfaces)
+                 ê¢ââê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢âÂ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢âË          ê¢ââê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢âÂ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢âË
           implementado por                implementado por
-        â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â–¼â”€â”€â”€â”€â”€â”€â”      â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â–¼â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
-        â”‚ openpcbot: seu SQLite â”‚      â”‚ openpcbot: grammy + Claude â”‚
-        â”‚  (ou SqliteQueueStore)â”‚      â”‚  SDK + fs                  â”‚   â† adaptadores (host)
-        â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜      â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
+        ê¢âÅê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢âÂ¼ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢âÂ      ê¢âÅê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢âÂ¼ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢âÂ
+        ê¢ââ openpcbot: seu SQLite ê¢ââ      ê¢ââ openpcbot: grammy + Claude ê¢ââ
+        ê¢ââ  (ou SqliteQueueStore)ê¢ââ      ê¢ââ  SDK + fs                  ê¢ââ   ê¢â Â adaptadores (host)
+        ê¢ââê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢âË      ê¢ââê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢âË
 ```
 
-Trocar de host = reescrever sÃ³ os **adaptadores**. O nÃºcleo fica intacto.
+Trocar de host = reescrever sêÂ³ os **adaptadores**. O nêÂºcleo fica intacto.
 
 ---
 
-## InstalaÃ§Ã£o
+## InstalaêÂ§êÂ£o
 
 ```bash
-# como dependÃªncia de um host â€” git tag pinada (recomendado: cÃ³pia real, versÃ£o travada)
+# como dependêÂªncia de um host ê¢â¬â git tag pinada (recomendado: cêÂ³pia real, versêÂ£o travada)
 #   package.json: "mkivideos": "git+ssh://git@github.com/inematds/mkivideos.git#v0.1.0"
 npm install
-# (dev local rÃ¡pido, sem pinning: "mkivideos": "file:../mkivideos" â€” symlink pro folder)
+# (dev local rêÂ¡pido, sem pinning: "mkivideos": "file:../mkivideos" ê¢â¬â symlink pro folder)
 
-# para hackear o prÃ³prio pacote
+# para hackear o prêÂ³prio pacote
 git clone git@github.com:inematds/mkivideos.git && cd mkivideos
 npm install && npm run build && npm test
 ```
 
-Requer Node 20+. O `SqliteQueueStore` usa `better-sqlite3` (binÃ¡rio nativo).
+Requer Node 20+. O `SqliteQueueStore` usa `better-sqlite3` (binêÂ¡rio nativo).
 
 ---
 
@@ -204,11 +204,11 @@ Requer Node 20+. O `SqliteQueueStore` usa `better-sqlite3` (binÃ¡rio nativo).
 
 ```ts
 import { initVideoQueue, parseVideoCommand, formatQueueList, mkiHelpText } from 'mkivideos';
-import { SqliteQueueStore } from 'mkivideos/sqlite-store'; // ou seu prÃ³prio QueueStore
+import { SqliteQueueStore } from 'mkivideos/sqlite-store'; // ou seu prêÂ³prio QueueStore
 
 const store = new SqliteQueueStore('/data/fila.db');
 
-// 1) Quando chega um comando do usuÃ¡rio, enfileire:
+// 1) Quando chega um comando do usuêÂ¡rio, enfileire:
 const parsed = parseVideoCommand('explicativo Teorema de Bayes --enviar');
 if (parsed.ok) {
   store.enqueue({
@@ -219,13 +219,13 @@ if (parsed.ok) {
   });
 }
 
-// 2) Suba o worker uma vez (tick de 15s, concorrÃªncia = 1):
-store.failStaleRunning(); // limpa jobs Ã³rfÃ£os de um restart
+// 2) Suba o worker uma vez (tick de 15s, concorrêÂªncia = 1):
+store.failStaleRunning(); // limpa jobs êÂ³rfêÂ£os de um restart
 const stop = initVideoQueue(store, {
-  runAgent:    (prompt) => spawnClaudeCode(prompt),          // seu spawn â†’ { text }
+  runAgent:    (prompt) => spawnClaudeCode(prompt),          // seu spawn ê¢â â { text }
   sendMessage: (chatId, text) => telegram.send(chatId, text),
   sendDocument:(chatId, path) => telegram.sendFile(chatId, path),
-  moveVideo:   (src, dest) => moveFile(src, dest),           // â†’ caminho final
+  moveVideo:   (src, dest) => moveFile(src, dest),           // ê¢â â caminho final
 });
 // stop() para o tick (shutdown gracioso)
 ```
@@ -236,84 +236,84 @@ const stop = initVideoQueue(store, {
 
 Desde a **v0.2.0** o pacote traz um **runner pronto** (`bin: mkivideos`): CLI pra enfileirar/
 consultar + um daemon que processa a fila (1 por vez) com `runAgent` via `claude -p`,
-notificaÃ§Ã£o no console e dashboard opcional. Sem Telegram, sem escrever cola.
+notificaêÂ§êÂ£o no console e dashboard opcional. Sem Telegram, sem escrever cola.
 
 ```bash
-# enfileirar (--curso/--modulo agrupam nas estatÃ­sticas e no nome do arquivo P4)
+# enfileirar (--curso/--modulo agrupam nas estatêÂ­sticas e no nome do arquivo P4)
 mkivideos add explicativo "Teorema de Bayes" --enviar
 mkivideos add curso https://meu-curso --curso skills-craft --modulo t1m1-o-que-e-uma-skill
 
-# PLANNER (curso â†’ fila): mapeia e enfileira 1 job de vÃ­deo por peÃ§a â€” "manda a URL e esquece"
-mkivideos plan https://meu-curso        # classifica + decompÃµe (landing/trilhas/mÃ³dulos) em N jobs 'video'
+# PLANNER (curso ê¢â â fila): mapeia e enfileira 1 job de vêÂ­deo por peêÂ§a ê¢â¬â "manda a URL e esquece"
+mkivideos plan https://meu-curso        # classifica + decompêÂµe (landing/trilhas/mêÂ³dulos) em N jobs 'video'
 
 # consultar
 mkivideos fila
 mkivideos stats              # status + por curso (X/Y) + ETA + throughput
 mkivideos status <id>        # detalhe de um job
-mkivideos get <id>           # sÃ³ o caminho do .mp4 (vazio se nÃ£o pronto)
+mkivideos get <id>           # sêÂ³ o caminho do .mp4 (vazio se nêÂ£o pronto)
 mkivideos cancelar <id>
 
 # rodar o daemon (worker background+poll + dashboard)
 mkivideos run --port 3142 --token segredo --concurrency 1 --render-dir /caminho/absoluto/renders
-#   â†’ http://localhost:3142/videos?token=segredo  (fila + estatÃ­sticas + mÃ¡quina)
+#   ê¢â â http://localhost:3142/videos?token=segredo  (fila + estatêÂ­sticas + mêÂ¡quina)
 
-# env: MKIVIDEOS_DB (banco) Â· MKIVIDEOS_CONCURRENCY Â· MKIVIDEOS_RENDER_DIR
+# env: MKIVIDEOS_DB (banco) êÂ· MKIVIDEOS_CONCURRENCY êÂ· MKIVIDEOS_RENDER_DIR
 MKIVIDEOS_DB=/data/fila.db MKIVIDEOS_CONCURRENCY=2 MKIVIDEOS_RENDER_DIR=/data/renders mkivideos run --port 3142
 ```
 
-> Em produÃ§Ã£o use o **systemd user unit** em [`deploy/`](deploy/README.md) (`mkivideos.service`).
+> Em produêÂ§êÂ£o use o **systemd user unit** em [`deploy/`](deploy/README.md) (`mkivideos.service`).
 
-> âš ï¸ **`--render-dir`/`MKIVIDEOS_RENDER_DIR` PRECISA ser caminho absoluto em produÃ§Ã£o.**
-> O default (`'renders'`, relativo â€” `src/cli.ts`/`src/queue.ts`) funciona bem quando Ã© o
-> prÃ³prio worker que resolve o caminho (seu cwd Ã© sempre a raiz do pacote), mas o
-> `result_path` Ã© gravado **como veio** no banco â€” se outro processo (ex.: o watcher de um
-> bot integrador, que roda com outro cwd) tentar abrir esse caminho relativo, dÃ¡ `ENOENT`
+> ê¢Å¡Â ê¯Â¸Â **`--render-dir`/`MKIVIDEOS_RENDER_DIR` PRECISA ser caminho absoluto em produêÂ§êÂ£o.**
+> O default (`'renders'`, relativo ê¢â¬â `src/cli.ts`/`src/queue.ts`) funciona bem quando êÂ© o
+> prêÂ³prio worker que resolve o caminho (seu cwd êÂ© sempre a raiz do pacote), mas o
+> `result_path` êÂ© gravado **como veio** no banco ê¢â¬â se outro processo (ex.: o watcher de um
+> bot integrador, que roda com outro cwd) tentar abrir esse caminho relativo, dêÂ¡ `ENOENT`
 > mesmo com o arquivo existindo de verdade em disco. **Incidente real (2026-07-19,
 > inematds/mkivideos + inematds/inemaccvbot)**: o worker foi reiniciado via `nohup node
-> dist/cli.js run ...` direto (pra aplicar uma mudanÃ§a de cÃ³digo), pulando os `Environment=`
-> do unit systemd â€” inclusive `MKIVIDEOS_RENDER_DIR`. 5 jobs (#120â€“124) gravaram
-> `result_path` relativo e falharam na cÃ³pia pro destino (`yt-pub-livesN`) feita pelo
-> `inemaccvbot`, mesmo com os `.mp4` intactos em `renders/`. **LiÃ§Ã£o: nunca suba o worker
-> com `nohup`/`node dist/cli.js` direto em produÃ§Ã£o â€” sempre `systemctl --user
-> restart mkivideos.service` (ou o unit equivalente), mesmo sÃ³ pra pegar um build novo.**
+> dist/cli.js run ...` direto (pra aplicar uma mudanêÂ§a de cêÂ³digo), pulando os `Environment=`
+> do unit systemd ê¢â¬â inclusive `MKIVIDEOS_RENDER_DIR`. 5 jobs (#120ê¢â¬â124) gravaram
+> `result_path` relativo e falharam na cêÂ³pia pro destino (`yt-pub-livesN`) feita pelo
+> `inemaccvbot`, mesmo com os `.mp4` intactos em `renders/`. **LiêÂ§êÂ£o: nunca suba o worker
+> com `nohup`/`node dist/cli.js` direto em produêÂ§êÂ£o ê¢â¬â sempre `systemctl --user
+> restart mkivideos.service` (ou o unit equivalente), mesmo sêÂ³ pra pegar um build novo.**
 
-PrÃ©-requisitos na mÃ¡quina: `claude` CLI **logado**, as 3 skills de vÃ­deo em `~/.claude/skills/`,
+PrêÂ©-requisitos na mêÂ¡quina: `claude` CLI **logado**, as 3 skills de vêÂ­deo em `~/.claude/skills/`,
 e a stack de render (HyperFrames/FFmpeg/Chrome/TTS/GPU). Sem bin (via lib), monte os deps
-vocÃª mesmo â€” veja [Uso como biblioteca](#uso-como-biblioteca-dentro-de-um-bot).
+vocêÂª mesmo ê¢â¬â veja [Uso como biblioteca](#uso-como-biblioteca-dentro-de-um-bot).
 
 ---
 
-## Dashboard portÃ¡vel
+## Dashboard portêÂ¡vel
 
-Desde a **v0.2.0** o painel Ã© parte do pacote (`mkivideos/dashboard`) â€” qualquer host ganha:
+Desde a **v0.2.0** o painel êÂ© parte do pacote (`mkivideos/dashboard`) ê¢â¬â qualquer host ganha:
 
 ```ts
 import { createDashboardServer, getVideoDashboardHtml } from 'mkivideos/dashboard';
 
-// (a) servidor standalone sem dependÃªncias (node:http):
+// (a) servidor standalone sem dependêÂªncias (node:http):
 createDashboardServer(store, { port: 3141, token: 'segredo' });
-//   GET /videos Â· GET /api/video-jobs Â· POST /api/video-jobs/:id/cancel
+//   GET /videos êÂ· GET /api/video-jobs êÂ· POST /api/video-jobs/:id/cancel
 
-// (b) ou pegue sÃ³ o HTML e plugue na sua prÃ³pria rota (Hono/Express/â€¦):
+// (b) ou pegue sêÂ³ o HTML e plugue na sua prêÂ³pria rota (Hono/Express/ê¢â¬Â¦):
 app.get('/videos', (c) => c.html(getVideoDashboardHtml(MEU_TOKEN)));
 ```
 
-Mostra os jobs (status colorido), atualiza a cada 5s, cancela os que estÃ£o na fila.
-O `mkivideos run --port` jÃ¡ sobe esse painel.
+Mostra os jobs (status colorido), atualiza a cada 5s, cancela os que estêÂ£o na fila.
+O `mkivideos run --port` jêÂ¡ sobe esse painel.
 
 ---
 
 ## API
 
-Exports principais (`import { â€¦ } from 'mkivideos'`):
+Exports principais (`import { ê¢â¬Â¦ } from 'mkivideos'`):
 
-| SÃ­mbolo | Tipo | O que faz |
+| SêÂ­mbolo | Tipo | O que faz |
 |---|---|---|
-| `parseVideoCommand(raw)` | `ParsedCommand` | texto do comando â†’ `{skill,input,vertical,send,silent,dest}` ou `{ok:false,error}` |
-| `buildVideoPrompt({skill,input,vertical}, outPath?)` | `string` | prompt autÃ´nomo. Sem `outPath`: sÃ­ncrono (`RESULT:`). Com `outPath`: background+poll (`RENDER:`) |
-| `extractResultPath(text)` | `string\|null` | captura o `.mp4` da Ãºltima linha `RESULT:` (modo sÃ­ncrono) |
-| `extractRenderTarget(text)` | `string\|null` | captura o alvo da Ãºltima linha `RENDER:` (modo background+poll) |
-| `buildOutputName(job)` | `string` | nome de saÃ­da P4: `<curso>-<modulo>-<16\|9>.mp4` (usa course/module/opts) |
+| `parseVideoCommand(raw)` | `ParsedCommand` | texto do comando ê¢â â `{skill,input,vertical,send,silent,dest}` ou `{ok:false,error}` |
+| `buildVideoPrompt({skill,input,vertical}, outPath?)` | `string` | prompt autêÂ´nomo. Sem `outPath`: sêÂ­ncrono (`RESULT:`). Com `outPath`: background+poll (`RENDER:`) |
+| `extractResultPath(text)` | `string\|null` | captura o `.mp4` da êÂºltima linha `RESULT:` (modo sêÂ­ncrono) |
+| `extractRenderTarget(text)` | `string\|null` | captura o alvo da êÂºltima linha `RENDER:` (modo background+poll) |
+| `buildOutputName(job)` | `string` | nome de saêÂ­da P4: `<curso>-<modulo>-<16\|9>.mp4` (usa course/module/opts) |
 | `slugify(s)` | `string` | slug seguro pra nome de arquivo |
 | `formatQueueList(jobs)` | `string` | render da fila ativa para `/mkivideos fila` |
 | `mkiHelpText()` | `string` | texto de ajuda (HTML) |
@@ -325,96 +325,96 @@ Tipos: `VideoJob` (+ `course`/`module`/`render_target`), `EnqueueInput`, `QueueS
 Store default (`import { SqliteQueueStore } from 'mkivideos/sqlite-store'`): implementa
 `QueueStore` com `better-sqlite3`. Construtor: `new SqliteQueueStore(path = ':memory:')`.
 
-Dashboard (`import { â€¦ } from 'mkivideos/dashboard'`): `getVideoDashboardHtml(token?)` (a
-pÃ¡gina) e `createDashboardServer(store, {port?, token?})` (servidor HTTP sem deps).
+Dashboard (`import { ê¢â¬Â¦ } from 'mkivideos/dashboard'`): `getVideoDashboardHtml(token?)` (a
+pêÂ¡gina) e `createDashboardServer(store, {port?, token?})` (servidor HTTP sem deps).
 
-Bin (`mkivideos`): runner standalone â€” `add` Â· `fila` Â· `cancelar <id>` Â· `run [--port] [--token]`.
+Bin (`mkivideos`): runner standalone ê¢â¬â `add` êÂ· `fila` êÂ· `cancelar <id>` êÂ· `run [--port] [--token]`.
 
 ### Flags de comando
 
 | Flag | Efeito |
 |---|---|
-| `--vertical` | gera 9:16 (Shorts/Reels) em vez do padrÃ£o da skill |
+| `--vertical` | gera 9:16 (Shorts/Reels) em vez do padrêÂ£o da skill |
 | `--enviar` | anexa o `.mp4` ao terminar (`sendDocument`) |
-| `--silencioso` | nÃ£o notifica; job sÃ³ visÃ­vel no painel |
+| `--silencioso` | nêÂ£o notifica; job sêÂ³ visêÂ­vel no painel |
 | `--pasta <caminho>` | move o `.mp4` final pra essa pasta (ou caminho `.mp4` completo) |
 
 ---
 
 ## O contrato `RESULT:`
 
-Ã‰ o que mantÃ©m o worker **desacoplado da skill**. O prompt autÃ´nomo termina pedindo:
+êâ° o que mantêÂ©m o worker **desacoplado da skill**. O prompt autêÂ´nomo termina pedindo:
 
-- Sucesso â†’ Ãºltima linha **exatamente** `RESULT: <caminho absoluto do .mp4>`
-- Falha â†’ Ãºltima linha `ERRO: <motivo>`
+- Sucesso ê¢â â êÂºltima linha **exatamente** `RESULT: <caminho absoluto do .mp4>`
+- Falha ê¢â â êÂºltima linha `ERRO: <motivo>`
 
-`extractResultPath` pega a **Ãºltima** linha `RESULT:` (case-insensitive, sÃ³ `\S+\.mp4`).
-Sem `RESULT:`, o worker marca o job como `failed` com o motivo do `ERRO:` (ou genÃ©rico)
-e **libera a fila** â€” um job que quebra nunca trava o prÃ³ximo.
+`extractResultPath` pega a **êÂºltima** linha `RESULT:` (case-insensitive, sêÂ³ `\S+\.mp4`).
+Sem `RESULT:`, o worker marca o job como `failed` com o motivo do `ERRO:` (ou genêÂ©rico)
+e **libera a fila** ê¢â¬â um job que quebra nunca trava o prêÂ³ximo.
 
 ---
 
 ## Comandos `/mkivideos` (no host Telegram)
 
-Comando Ãºnico com subcomandos (use `/mkivideos help` para ver tudo):
+Comando êÂºnico com subcomandos (use `/mkivideos help` para ver tudo):
 
-| Comando | AÃ§Ã£o |
+| Comando | AêÂ§êÂ£o |
 |---|---|
-| `/mkivideos explicativo <assunto>` | enfileira vÃ­deo explicativo |
-| `/mkivideos curso <link>` | enfileira vÃ­deo de curso INEMA |
-| `/mkivideos demo <link do app>` | enfileira vÃ­deo demonstrativo |
+| `/mkivideos explicativo <assunto>` | enfileira vêÂ­deo explicativo |
+| `/mkivideos curso <link>` | enfileira vêÂ­deo de curso INEMA |
+| `/mkivideos demo <link do app>` | enfileira vêÂ­deo demonstrativo |
 | `/mkivideos fila` | mostra a fila (running + queued) |
 | `/mkivideos fila cancelar <id>` | cancela um job ainda na fila |
-| `/mkivideos help` | ajuda e parÃ¢metros |
+| `/mkivideos help` | ajuda e parêÂ¢metros |
 
 ---
 
-## Como outros serviÃ§os usam (integraÃ§Ã£o)
+## Como outros serviêÂ§os usam (integraêÂ§êÂ£o)
 
-mkivideos roda como **serviÃ§o autÃ´nomo** (`mkivideos run`, daemon systemd â€” ver [deploy/](deploy/README.md)).
-Qualquer outro serviÃ§o fala com ele de trÃªs jeitos:
+mkivideos roda como **serviêÂ§o autêÂ´nomo** (`mkivideos run`, daemon systemd ê¢â¬â ver [deploy/](deploy/README.md)).
+Qualquer outro serviêÂ§o fala com ele de trêÂªs jeitos:
 
-### (A) Cliente CLI â€” v1 (recomendado, mesma mÃ¡quina)
+### (A) Cliente CLI ê¢â¬â v1 (recomendado, mesma mêÂ¡quina)
 
-O serviÃ§o cliente shella o binÃ¡rio `mkivideos` contra o **banco compartilhado** (`MKIVIDEOS_DB`).
-Ã‰ o padrÃ£o usado pelo openpcbot â€” um wrapper fino `mki.sh` (espelha o `vox.sh` do inemavox):
+O serviêÂ§o cliente shella o binêÂ¡rio `mkivideos` contra o **banco compartilhado** (`MKIVIDEOS_DB`).
+êâ° o padrêÂ£o usado pelo openpcbot ê¢â¬â um wrapper fino `mki.sh` (espelha o `vox.sh` do inemavox):
 
 ```bash
 mki.sh add curso <link> --curso skills-craft --modulo t1m1-o-que-e-uma-skill   # submete
 mki.sh fila            # lista running + queued
 mki.sh stats           # status + por curso (X/Y) + ETA + throughput
 mki.sh status <id>     # detalhe de um job
-mki.sh get <id>        # caminho do .mp4 (vazio se nÃ£o pronto)
+mki.sh get <id>        # caminho do .mp4 (vazio se nêÂ£o pronto)
 mki.sh cancelar <id>
 mki.sh ping            # daemon vivo?
 ```
 
-`add`/consultas funcionam sÃ³ com o binÃ¡rio + DB; quem **processa** Ã© o daemon (`mkivideos run`).
+`add`/consultas funcionam sêÂ³ com o binêÂ¡rio + DB; quem **processa** êÂ© o daemon (`mkivideos run`).
 
-### (B) Cliente HTTP â€” v2 (planejado, mÃ¡quinas diferentes)
+### (B) Cliente HTTP ê¢â¬â v2 (planejado, mêÂ¡quinas diferentes)
 
-O daemon jÃ¡ expÃµe o dashboard + JSON read-only:
+O daemon jêÂ¡ expêÂµe o dashboard + JSON read-only:
 `GET /api/video-jobs`, `GET /api/stats`, `POST /api/video-jobs/:id/cancel` (na `--port`, com `?token=`).
-**Falta** (v2) o `POST /jobs` de escrita pra submeter por HTTP sem CLI. AÃ­ clientes em outra mÃ¡quina
+**Falta** (v2) o `POST /jobs` de escrita pra submeter por HTTP sem CLI. AêÂ­ clientes em outra mêÂ¡quina
 (ou sem shell) submetem por rede.
 
-### (C) Biblioteca embutida â€” ports & adapters (modo legado)
+### (C) Biblioteca embutida ê¢â¬â ports & adapters (modo legado)
 
 Pra rodar o motor **dentro** do processo (sem daemon separado), implemente as duas portas e suba o tick:
 
-1. **`QueueStore`** â€” sobre o DB do host (ou use `SqliteQueueStore`).
-2. **`QueueDeps`** â€” `runAgent`, `sendMessage`, `sendDocument`, `moveVideo` (+ `waitForFile` p/ background+poll).
+1. **`QueueStore`** ê¢â¬â sobre o DB do host (ou use `SqliteQueueStore`).
+2. **`QueueDeps`** ê¢â¬â `runAgent`, `sendMessage`, `sendDocument`, `moveVideo` (+ `waitForFile` p/ background+poll).
 3. Registre o comando chamando `parseVideoCommand` + `store.enqueue`.
 4. `initVideoQueue(store, deps, { concurrency, background: true })` no boot (e `store.failStaleRunning()` antes).
 
-O nÃºcleo nÃ£o muda â€” vocÃª escreve sÃ³ as **bordas**.
+O nêÂºcleo nêÂ£o muda ê¢â¬â vocêÂª escreve sêÂ³ as **bordas**.
 
 ### Quem migrou: openpcbot (cliente fino)
 
-O [openpcbot](https://github.com/inematds/openpcbot) **deixou de importar o motor** (modo C â†’ modo A):
-removeu `initVideoQueue`/`video-store.ts`/funÃ§Ãµes de fila e a dependÃªncia `mkivideos`. O comando
+O [openpcbot](https://github.com/inematds/openpcbot) **deixou de importar o motor** (modo C ê¢â â modo A):
+removeu `initVideoQueue`/`video-store.ts`/funêÂ§êÂµes de fila e a dependêÂªncia `mkivideos`. O comando
 `/mkivideos` e o painel `/videos` agora **chamam o daemon** via `skills/mkivideos/mki.sh` (CLI) e
-proxy HTTP (`/api/video-jobs` â†’ `:3142`). O bot ficou mais leve â€” nÃ£o segura render nem memÃ³ria da fila.
+proxy HTTP (`/api/video-jobs` ê¢â â `:3142`). O bot ficou mais leve ê¢â¬â nêÂ£o segura render nem memêÂ³ria da fila.
 
 ---
 
@@ -428,9 +428,9 @@ npx hyperframes render --quality high --gpu --browser-gpu   # timeout 900
 npx hyperframes render --quality high                        # fallback CPU
 ```
 
-A GPU absorve TTS/rasterizaÃ§Ã£o/encode (NVENC); a **captura de frames continua na CPU** â€”
-por isso a fila (1 por vez) Ã© o que de fato evita sobrecarga; a GPU sÃ³ acelera cada job.
-LÃ³gica de referÃªncia: `videos-explicativos/fep-videos/render-modulo.sh`.
+A GPU absorve TTS/rasterizaêÂ§êÂ£o/encode (NVENC); a **captura de frames continua na CPU** ê¢â¬â
+por isso a fila (1 por vez) êÂ© o que de fato evita sobrecarga; a GPU sêÂ³ acelera cada job.
+LêÂ³gica de referêÂªncia: `videos-explicativos/fep-videos/render-modulo.sh`.
 
 ---
 
@@ -438,8 +438,8 @@ LÃ³gica de referÃªncia: `videos-explicativos/fep-videos/render-modulo.sh`.
 
 ```bash
 npm install        # instala deps (compila better-sqlite3)
-npm run build      # tsc â†’ dist/ (com .d.ts)
-npm test           # vitest (nÃºcleo + store)
+npm run build      # tsc ê¢â â dist/ (com .d.ts)
+npm test           # vitest (nêÂºcleo + store)
 npm run typecheck  # tsc --noEmit
 ```
 
@@ -459,25 +459,25 @@ docs/superpowers/   # spec + planos de design
 
 ## Status e backlog
 
-- âœ… **v1**: fila `/mkivideos` em produÃ§Ã£o no openpcbot (FIFO, 1 por vez, painel, `--pasta`,
-  recuperaÃ§Ã£o de job Ã³rfÃ£o no boot).
-- âœ… **Fase 2** (v0.1.0): motor extraÃ­do para este pacote; openpcbot importa (git tag pinada).
-- âœ… **v0.2.0**: **runner standalone** (bin `mkivideos`) + **dashboard portÃ¡vel** (`mkivideos/dashboard`).
-- âœ… **v0.3.0 (serviÃ§o autÃ´nomo):**
-  - **Worker background+poll (P7)** â€” agente dispara render destacado (`RENDER:`), worker vigia o arquivo (`waitForFile`).
-  - **ConcorrÃªncia configurÃ¡vel** (`MKIVIDEOS_CONCURRENCY` / `--concurrency`).
-  - **EstatÃ­sticas** â€” `store.stats()`, dashboard com por-curso (X/Y), processandoÃ—espera, ETA, throughput, mÃ¡quina; CLI `stats`/`status`/`get`.
-  - **Metadados course/module** + naming P4 (`buildOutputName` â†’ `<curso>-<modulo>-<16|9>.mp4`); `add --curso/--modulo`.
+- ê¢Åâ¦ **v1**: fila `/mkivideos` em produêÂ§êÂ£o no openpcbot (FIFO, 1 por vez, painel, `--pasta`,
+  recuperaêÂ§êÂ£o de job êÂ³rfêÂ£o no boot).
+- ê¢Åâ¦ **Fase 2** (v0.1.0): motor extraêÂ­do para este pacote; openpcbot importa (git tag pinada).
+- ê¢Åâ¦ **v0.2.0**: **runner standalone** (bin `mkivideos`) + **dashboard portêÂ¡vel** (`mkivideos/dashboard`).
+- ê¢Åâ¦ **v0.3.0 (serviêÂ§o autêÂ´nomo):**
+  - **Worker background+poll (P7)** ê¢â¬â agente dispara render destacado (`RENDER:`), worker vigia o arquivo (`waitForFile`).
+  - **ConcorrêÂªncia configurêÂ¡vel** (`MKIVIDEOS_CONCURRENCY` / `--concurrency`).
+  - **EstatêÂ­sticas** ê¢â¬â `store.stats()`, dashboard com por-curso (X/Y), processandoêâespera, ETA, throughput, mêÂ¡quina; CLI `stats`/`status`/`get`.
+  - **Metadados course/module** + naming P4 (`buildOutputName` ê¢â â `<curso>-<modulo>-<16|9>.mp4`); `add --curso/--modulo`.
   - **systemd** `deploy/mkivideos.service`; **openpcbot virou cliente fino** (CLI, sem motor in-process).
-- âœ… **v0.4.0 (planner / decomposiÃ§Ã£o):** job `kind: 'plan'` â€” o agente classifica o input, escolhe a skill,
-  mapeia a estrutura (curso â†’ mÃ³dulos) e **enfileira 1 job `video` por peÃ§a** (landing/trilhas/mÃ³dulos),
-  cada um linkado por `parent_id`. Resolve o curso autÃ´nomo sem cair no P7 (1 job = 1 etapa). CLI `mkivideos plan <url>`.
-  *Worker e parsing testados; o comportamento do agente planner ao vivo (mapear + emitir `ENQUEUE:`) precisa de validaÃ§Ã£o em produÃ§Ã£o.*
-- â³ **Backlog**:
-  - **Transporte HTTP v2** â€” `POST /jobs` de escrita (submeter por rede, mÃ¡quinas diferentes).
+- ê¢Åâ¦ **v0.4.0 (planner / decomposiêÂ§êÂ£o):** job `kind: 'plan'` ê¢â¬â o agente classifica o input, escolhe a skill,
+  mapeia a estrutura (curso ê¢â â mêÂ³dulos) e **enfileira 1 job `video` por peêÂ§a** (landing/trilhas/mêÂ³dulos),
+  cada um linkado por `parent_id`. Resolve o curso autêÂ´nomo sem cair no P7 (1 job = 1 etapa). CLI `mkivideos plan <url>`.
+  *Worker e parsing testados; o comportamento do agente planner ao vivo (mapear + emitir `ENQUEUE:`) precisa de validaêÂ§êÂ£o em produêÂ§êÂ£o.*
+- ê¢ÂÂ³ **Backlog**:
+  - **Transporte HTTP v2** ê¢â¬â `POST /jobs` de escrita (submeter por rede, mêÂ¡quinas diferentes).
   - Notificar o cliente no done (hoje o daemon notifica no console; falta callback/webhook pro Telegram do bot).
   - Trava global de render via lock; prioridade/retry; dropar a tabela `video_jobs` dormente do openpcbot.
-  - **Destino do job first-class:** hoje jÃ¡ existe `--pasta <dir|.mp4>` (move o `.mp4` no fim). Falta: tornar o destino uma opÃ§Ã£o de submissÃ£o de primeira classe (escolher pasta/mover ao enviar o job), um **default por curso** (todos os vÃ­deos do curso caem na mesma pasta) e expor isso no cliente (`mki.sh`)/painel.
+  - **Destino do job first-class:** hoje jêÂ¡ existe `--pasta <dir|.mp4>` (move o `.mp4` no fim). Falta: tornar o destino uma opêÂ§êÂ£o de submissêÂ£o de primeira classe (escolher pasta/mover ao enviar o job), um **default por curso** (todos os vêÂ­deos do curso caem na mesma pasta) e expor isso no cliente (`mki.sh`)/painel.
 
 Spec e planos detalhados em [`docs/superpowers/`](docs/superpowers/).
 
