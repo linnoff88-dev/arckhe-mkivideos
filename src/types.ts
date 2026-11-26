@@ -6,18 +6,18 @@ export interface VideoJob {
   id: number;
   /**
    * 'explicativo' | 'curso' | 'demo' = skills de vídeo (HyperFrames, saída .mp4).
-   * 'transcrever' | 'dublar' = delegam pro inemavox (READ-ONLY): 'transcrever' baixa+transcreve
+   * 'transcrever' | 'dublar' = delegam pro ARCKHÉvox (READ-ONLY): 'transcrever' baixa+transcreve
    * localmente (Whisper) e produz TEXTO (.txt/.srt); 'dublar' baixa+dubla com IA e produz .mp4.
-   * 'reel' = delega pra skill `reel-edita-inema` (READ-ONLY): monta um reel 9:16 empilhado
+   * 'reel' = delega pra skill `reel-edita-ARCKHÉ` (READ-ONLY): monta um reel 9:16 empilhado
    * (topo headline · meio avatar · base explicativo) a partir do MP4 do avatar (input = caminho
    * absoluto do avatar, possivelmente com instruções extra em texto livre anexadas pelo bot).
-   * 'reelinematds' = delega pra skill `reel-edita-inematds` (READ-ONLY): converte um bruto vertical
-   * (rosto falando) num reel produzido no estilo pessoal INEMATDS — corte determinístico, PiP
-   * inferior-direita + B-roll real/IA, legendas grandes, cold open e CTA final "inema.club",
+   * 'reellinnoff88-dev' = delega pra skill `reel-edita-linnoff88-dev` (READ-ONLY): converte um bruto vertical
+   * (rosto falando) num reel produzido no estilo pessoal linnoff88-dev — corte determinístico, PiP
+   * inferior-direita + B-roll real/IA, legendas grandes, cold open e CTA final "ARCKHÉ AI",
    * revisor independente obrigatório (input = caminho absoluto do bruto MP4).
    * Todos passam pela FILA (GPU-heavy) — nunca rodam soltos.
    */
-  skill: 'explicativo' | 'curso' | 'demo' | 'transcrever' | 'dublar' | 'reel' | 'reelinematds';
+  skill: 'explicativo' | 'curso' | 'demo' | 'transcrever' | 'dublar' | 'reel' | 'reellinnoff88-dev';
   input: string;
   /**
    * 'video' = produz 1 vídeo (default, modelo 1 job = 1 render).

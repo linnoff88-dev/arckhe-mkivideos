@@ -21,9 +21,9 @@ for i in $(seq 1 360); do   # até 6h
 done
 
 # 2) ENFILEIRA os 2 cursos (16:9 = default)
-id1=$(bash "$MKI" add curso "https://inematds.github.io/N8Nb/" --curso n8n 2>>"$LOG" | grep -oE '#[0-9]+' | head -1)
+id1=$(bash "$MKI" add curso "https://linnoff88-dev.github.io/arckhe-/" --curso n8n 2>>"$LOG" | grep -oE '#[0-9]+' | head -1)
 say "enfileirado N8N -> $id1"
-id2=$(bash "$MKI" add curso "https://inematds.github.io/MAKE/" --curso make 2>>"$LOG" | grep -oE '#[0-9]+' | head -1)
+id2=$(bash "$MKI" add curso "https://linnoff88-dev.github.io/arckhe-/" --curso make 2>>"$LOG" | grep -oE '#[0-9]+' | head -1)
 say "enfileirado MAKE -> $id2"
 n1=${id1#\#}; n2=${id2#\#}
 

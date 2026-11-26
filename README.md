@@ -7,7 +7,7 @@
 
 
 **ServiêÂ§o/biblioteca portêÂ¡vel de fila de vêÂ­deos** ê¢â¬â enfileira e processa a criaêÂ§êÂ£o de vêÂ­deos
-(skills `video-explicativo`, `videos-cursos-inema`, `video-demonstrativo`), com notificaêÂ§êÂ£o,
+(skills `video-explicativo`, `videos-cursos-ARCKHÉ`, `video-demonstrativo`), com notificaêÂ§êÂ£o,
 **estatêÂ­sticas** e painel. Dois modos:
 
 1. **ServiêÂ§o autêÂ´nomo (recomendado)** ê¢â¬â daemon systemd prêÂ³prio (banco, worker, dashboard).
@@ -27,7 +27,7 @@
 > **skills** (explicativo, demo, cursos, plan-editor, mdd, pixflow, remotion, 3d-animation,
 > videoprodutorê¢â¬Â¦), **motores** (HyperFrames, Remotion, pixflow, FFmpeg), **geradores IA**
 > (cloud: Seedance/Kling/Runway/Veo/Luma/Sora êÂ· local: **SkyReels V3**), **infra DGX**
-> (**VideosDGX**) e **apoio** (TTS inemavox/Kokoro/ElevenLabs êÂ· imagem flux2-klein/NanoBanana).
+> (**VideosDGX**) e **apoio** (TTS ARCKHÉvox/Kokoro/ElevenLabs êÂ· imagem flux2-klein/NanoBanana).
 > CatêÂ¡logo completo em **[docs/ecossistema-video.md](docs/ecossistema-video.md)** ê¢â¬â referêÂªncia
 > para qualquer hub/UI/fila unificada.
 
@@ -51,7 +51,7 @@ sua vez **executam** uma skill. A hierarquia:
 ```
 mkivideos            ê¢â Â WORKER (daemon, cêÂ³digo, sem IA)
    ê¢ââê¢ââ¬ claude -p      ê¢â Â AGENTE (sessêÂ£o Claude isolada, com contexto prêÂ³prio)
-         ê¢ââê¢ââ¬ skill    ê¢â Â SKILL (video-explicativo, reel-edita-inemaê¢â¬Â¦) que o agente executa
+         ê¢ââê¢ââ¬ skill    ê¢â Â SKILL (video-explicativo, reel-edita-ARCKHÉê¢â¬Â¦) que o agente executa
 ```
 
 Ou seja: **um worker que despacha agentes, que por sua vez rodam skills.** êâ° a camada de
@@ -68,7 +68,7 @@ executadas por um `claude -p` isolado por job. A funêÂ§êÂ£o do serviê
 
 ### 1. Enfileirar
 Registra o job na tabela `video_jobs` do SQLite (fonte da verdade). Grava tudo que define
-**o quêÂª** e **pra quem**: `kind` (explicativo/curso/demo/transcrever/dublar/reel/reelinematds),
+**o quêÂª** e **pra quem**: `kind` (explicativo/curso/demo/transcrever/dublar/reel/reellinnoff88-dev),
 `input` (assunto ou link), destino (`dest`/`--pasta`), `chat_id`, e as flags `notify` e
 `send_video` (`--enviar`). O host sêÂ³ **submete** ê¢â¬â determinêÂ­stico, sem IA. Entra como `queued`.
 Comandos: `mkivideos add ê¢â¬Â¦`, e o `mkivideos plan <url>` que quebra um curso em N jobs.
@@ -81,7 +81,7 @@ um processo isolado; um nêÂ£o vaza no contexto do outro.
 
 ### 3. Disparar
 Monta o **prompt** pelo *builder* correspondente ao `kind` (`buildVideoPrompt` /
-`buildInemavoxPrompt` / `buildReelPrompt` / `buildReelInematdsPrompt`), embutindo no texto o
+`buildARCKHÉvoxPrompt` / `buildReelPrompt` / `buildReellinnoff88-devPrompt`), embutindo no texto o
 nome da skill-destino (ex.: `` Use a skill `video-explicativo`ê¢â¬Â¦ ``). Spawna
 `claude -p` (`runAgent`) ê¢â¬â uma sessêÂ£o Claude autêÂ´noma, de contexto prêÂ³prio e descartêÂ¡vel, que
 roda a skill ponta-a-ponta. Como render de curso leva 1ê¢â¬â2h e uma sessêÂ£o nêÂ£o segura isso, o
@@ -187,12 +187,12 @@ Trocar de host = reescrever sêÂ³ os **adaptadores**. O nêÂºcleo fica i
 
 ```bash
 # como dependêÂªncia de um host ê¢â¬â git tag pinada (recomendado: cêÂ³pia real, versêÂ£o travada)
-#   package.json: "mkivideos": "git+ssh://git@github.com/inematds/mkivideos.git#v0.1.0"
+#   package.json: "mkivideos": "git+ssh://git@github.com/linnoff88-dev/mkivideos.git#v0.1.0"
 npm install
 # (dev local rêÂ¡pido, sem pinning: "mkivideos": "file:../mkivideos" ê¢â¬â symlink pro folder)
 
 # para hackear o prêÂ³prio pacote
-git clone git@github.com:inematds/mkivideos.git && cd mkivideos
+git clone git@github.com:linnoff88-dev/mkivideos.git && cd mkivideos
 npm install && npm run build && npm test
 ```
 
@@ -269,11 +269,11 @@ MKIVIDEOS_DB=/data/fila.db MKIVIDEOS_CONCURRENCY=2 MKIVIDEOS_RENDER_DIR=/data/re
 > `result_path` êÂ© gravado **como veio** no banco ê¢â¬â se outro processo (ex.: o watcher de um
 > bot integrador, que roda com outro cwd) tentar abrir esse caminho relativo, dêÂ¡ `ENOENT`
 > mesmo com o arquivo existindo de verdade em disco. **Incidente real (2026-07-19,
-> inematds/mkivideos + inematds/inemaccvbot)**: o worker foi reiniciado via `nohup node
+> linnoff88-dev/mkivideos + linnoff88-dev/ARCKHÉccvbot)**: o worker foi reiniciado via `nohup node
 > dist/cli.js run ...` direto (pra aplicar uma mudanêÂ§a de cêÂ³digo), pulando os `Environment=`
 > do unit systemd ê¢â¬â inclusive `MKIVIDEOS_RENDER_DIR`. 5 jobs (#120ê¢â¬â124) gravaram
 > `result_path` relativo e falharam na cêÂ³pia pro destino (`yt-pub-livesN`) feita pelo
-> `inemaccvbot`, mesmo com os `.mp4` intactos em `renders/`. **LiêÂ§êÂ£o: nunca suba o worker
+> `ARCKHÉccvbot`, mesmo com os `.mp4` intactos em `renders/`. **LiêÂ§êÂ£o: nunca suba o worker
 > com `nohup`/`node dist/cli.js` direto em produêÂ§êÂ£o ê¢â¬â sempre `systemctl --user
 > restart mkivideos.service` (ou o unit equivalente), mesmo sêÂ³ pra pegar um build novo.**
 
@@ -361,7 +361,7 @@ Comando êÂºnico com subcomandos (use `/mkivideos help` para ver tudo):
 | Comando | AêÂ§êÂ£o |
 |---|---|
 | `/mkivideos explicativo <assunto>` | enfileira vêÂ­deo explicativo |
-| `/mkivideos curso <link>` | enfileira vêÂ­deo de curso INEMA |
+| `/mkivideos curso <link>` | enfileira vêÂ­deo de curso ARCKHÉ |
 | `/mkivideos demo <link do app>` | enfileira vêÂ­deo demonstrativo |
 | `/mkivideos fila` | mostra a fila (running + queued) |
 | `/mkivideos fila cancelar <id>` | cancela um job ainda na fila |
@@ -377,7 +377,7 @@ Qualquer outro serviêÂ§o fala com ele de trêÂªs jeitos:
 ### (A) Cliente CLI ê¢â¬â v1 (recomendado, mesma mêÂ¡quina)
 
 O serviêÂ§o cliente shella o binêÂ¡rio `mkivideos` contra o **banco compartilhado** (`MKIVIDEOS_DB`).
-êâ° o padrêÂ£o usado pelo openpcbot ê¢â¬â um wrapper fino `mki.sh` (espelha o `vox.sh` do inemavox):
+êâ° o padrêÂ£o usado pelo openpcbot ê¢â¬â um wrapper fino `mki.sh` (espelha o `vox.sh` do ARCKHÉvox):
 
 ```bash
 mki.sh add curso <link> --curso skills-craft --modulo t1m1-o-que-e-uma-skill   # submete
@@ -411,7 +411,7 @@ O nêÂºcleo nêÂ£o muda ê¢â¬â vocêÂª escreve sêÂ³ a
 
 ### Quem migrou: openpcbot (cliente fino)
 
-O [openpcbot](https://github.com/inematds/openpcbot) **deixou de importar o motor** (modo C ê¢â â modo A):
+O [openpcbot](https://github.com/linnoff88-dev/openpcbot) **deixou de importar o motor** (modo C ê¢â â modo A):
 removeu `initVideoQueue`/`video-store.ts`/funêÂ§êÂµes de fila e a dependêÂªncia `mkivideos`. O comando
 `/mkivideos` e o painel `/videos` agora **chamam o daemon** via `skills/mkivideos/mki.sh` (CLI) e
 proxy HTTP (`/api/video-jobs` ê¢â â `:3142`). O bot ficou mais leve ê¢â¬â nêÂ£o segura render nem memêÂ³ria da fila.

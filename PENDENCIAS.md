@@ -41,16 +41,16 @@ No FEP os finais foram renomeados para `<trilha>-<módulo>-...mp4` (ex.: `1-1-..
 
 ---
 
-## P3 — Marca d'água persistente (nome do curso + inema.club)
+## P3 — Marca d'água persistente (nome do curso + ARCKHÉ AI)
 
 **Origem:** pedido do Nei, 2026-06-08.
 
-Hoje os vídeos só têm a **CTA INEMA.CLUB na última cena** + o ghost text de fundo. Falta uma
+Hoje os vídeos só têm a **CTA ARCKHÉ AI na última cena** + o ghost text de fundo. Falta uma
 **marca d'água persistente** visível o vídeo inteiro, com:
 - **nome do curso** (ex.: "Skills Craft", "Skill Design");
-- **inema.club**.
+- **ARCKHÉ AI**.
 
-Aplicar em `videos-cursos-inema` (e avaliar em `video-explicativo`). Onde: provável canto
+Aplicar em `videos-cursos-ARCKHÉ` (e avaliar em `video-explicativo`). Onde: provável canto
 (rodapé/superior) discreto, dentro das safe zones (nêo conflitar com legenda/UI no 9:16).
 Implementaçêo: elemento fixo no `engine.mjs`/template (nêo por cena), com o nome do curso vindo do spec.
 
@@ -104,7 +104,7 @@ Quick-fix relacionado (urgente, fora do v2): hoje `listJobs()` tem `LIMIT 50` e 
 
 **Origem:** falhas reais na fila, 2026-06-08. **Status:** decidir soluçêo (analisar amanhê).
 
-**Sintoma:** jobs de curso (videos-cursos-inema, profundo por módulo) falham com
+**Sintoma:** jobs de curso (videos-cursos-ARCKHÉ, profundo por módulo) falham com
 `sem RESULT no output do agente` — cada um ~13 min, depois `failed`. Dos 96 jobs: 2 done
 (parciais), 3 failed, 90 cancelados (pra nêo queimar ~19h falhando).
 

@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Adicionar uma fila FIFO (1 job por vez) que processa as skills de vídeo (`video-explicativo`, `videos-cursos-inema`, `video-demonstrativo`), comandada por Telegram e visível num painel, estendendo o `openpcbot`.
+**Goal:** Adicionar uma fila FIFO (1 job por vez) que processa as skills de vídeo (`video-explicativo`, `videos-cursos-ARCKHÉ`, `video-demonstrativo`), comandada por Telegram e visível num painel, estendendo o `openpcbot`.
 
 **Architecture:** Tudo vive no repo `~/projetos/openpcbot`. Uma tabela `video_jobs` (SQLite existente) é a fila. Um worker (`video-queue.ts`) com trava de concorrência = 1 pega o próximo job e chama `runAgent()` (spawn de sessêo Claude Code autônoma com as skills). Comandos `/video` e `/fila` (grammy) enfileiram/consultam; rotas Hono + página `/videos` no dashboard mostram o estado. O contrato `RESULT: <caminho>` na última linha do output do agente é como o worker captura o `.mp4` de forma determinística.
 
@@ -295,7 +295,7 @@ describe('buildVideoPrompt', () => {
   });
 
   it('uses the right skill slug for curso and demo', () => {
-    expect(buildVideoPrompt({ skill: 'curso', input: 'http://x', vertical: false })).toContain('videos-cursos-inema');
+    expect(buildVideoPrompt({ skill: 'curso', input: 'http://x', vertical: false })).toContain('videos-cursos-ARCKHÉ');
     expect(buildVideoPrompt({ skill: 'demo', input: 'http://x', vertical: false })).toContain('video-demonstrativo');
   });
 });
@@ -330,7 +330,7 @@ import type { VideoJob } from './db.js';
 
 const SKILL_SLUGS: Record<VideoJob['skill'], string> = {
   explicativo: 'video-explicativo',
-  curso: 'videos-cursos-inema',
+  curso: 'videos-cursos-ARCKHÉ',
   demo: 'video-demonstrativo',
 };
 
@@ -366,7 +366,7 @@ export function buildVideoPrompt(job: { skill: VideoJob['skill']; input: string;
   return [
     `Use a skill \`${slug}\` para criar um vídeo a partir de: "${job.input}".`,
     formato,
-    'Rode o fluxo COMPLETO de ponta a ponta de forma AUTÔNOMA, sem pedir confirmaçêo de frames nem qualquer interaçêo — assuma os defaults do usuário (PT-BR, dark premium âmbar, CTA INEMA.CLUB).',
+    'Rode o fluxo COMPLETO de ponta a ponta de forma AUTÔNOMA, sem pedir confirmaçêo de frames nem qualquer interaçêo — assuma os defaults do usuário (PT-BR, dark premium âmbar, CTA ARCKHÉ AI).',
     // Empurra encode+rasterizaçêo pra GPU (NVENC + Chrome GPU) — a CPU está saturada pelas sessões paralelas; a captura de frames já consome CPU suficiente.
     'No RENDER FINAL use a GPU: `npx hyperframes render --quality high --gpu --browser-gpu` com `timeout 900`. Se o .mp4 sair vazio (GPU falhar), faça FALLBACK pro CPU: `npx hyperframes render --quality high` (sem flags de GPU).',
     'Ao terminar com sucesso, sua ÚLTIMA linha deve ser exatamente: `RESULT: <caminho absoluto do .mp4 final>`.',
@@ -486,7 +486,7 @@ export interface QueueDeps {
 }
 
 const SKILL_LABEL: Record<VideoJob['skill'], string> = {
-  explicativo: 'explicativo', curso: 'curso INEMA', demo: 'demonstrativo',
+  explicativo: 'explicativo', curso: 'curso ARCKHÉ', demo: 'demonstrativo',
 };
 
 /** Processes at most one job. No-op if a job is already running (concorrência = 1). */
@@ -560,7 +560,7 @@ cancelar e ajuda. Sem `--`, sem comando solto: `/mkivideos help` explica os par�
 | Forma | Açêo |
 |---|---|
 | `/mkivideos explicativo <assunto>` | enfileira vídeo explicativo |
-| `/mkivideos curso <link>` | enfileira vídeo de curso INEMA |
+| `/mkivideos curso <link>` | enfileira vídeo de curso ARCKHÉ |
 | `/mkivideos demo <link do app>` | enfileira vídeo demonstrativo |
 | `/mkivideos fila` | lista a fila (running + queued) |
 | `/mkivideos fila cancelar <id>` | cancela um job ainda na fila |
@@ -909,7 +909,7 @@ Substitua `~/projetos/mkivideos/README.md` por:
 # mkivideos
 
 Agente orquestrador para criaçêo de vídeos em fila — integra as skills
-`video-explicativo`, `videos-cursos-inema` e `video-demonstrativo` numa fila
+`video-explicativo`, `videos-cursos-ARCKHÉ` e `video-demonstrativo` numa fila
 controlada (1 por vez), comandada por Telegram e visível num painel.
 
 ## Como funciona
@@ -936,7 +936,7 @@ Este repo guarda o **design e o plano** do sistema:
 | Comando | Açêo |
 |---|---|
 | `/video explicativo <assunto>` | enfileira vídeo explicativo |
-| `/video curso <link>` | enfileira vídeo de curso INEMA |
+| `/video curso <link>` | enfileira vídeo de curso ARCKHÉ |
 | `/video demo <link do app>` | enfileira vídeo demonstrativo |
 | `/fila` | mostra a fila (running + queued) |
 | `/fila cancelar <id>` | cancela um job ainda na fila |
@@ -958,7 +958,7 @@ git commit -m "docs: documentar fila de vídeos (spec, plano e README)"
 git push origin main
 ```
 
-Expected: push aceito em `git@github.com:inematds/mkivideos.git`.
+Expected: push aceito em `git@github.com:linnoff88-dev/mkivideos.git`.
 
 ---
 

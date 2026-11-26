@@ -3,7 +3,7 @@ import { describe, it, expect, beforeEach } from 'vitest';
 import {
   parseVideoCommand,
   buildVideoPrompt,
-  buildInemavoxPrompt,
+  buildARCKHÉvoxPrompt,
   buildReelPrompt,
   extractResultPath,
   extractRenderTarget,
@@ -68,7 +68,7 @@ describe('parseVideoCommand', () => {
     expect(parseVideoCommand('explicativo   ')).toEqual({ ok: false, error: expect.any(String) });
   });
 
-  it('accepts transcrever e dublar (delegam pro inemavox)', () => {
+  it('accepts transcrever e dublar (delegam pro ARCKHÉvox)', () => {
     expect((parseVideoCommand('transcrever https://x') as any).skill).toBe('transcrever');
     expect((parseVideoCommand('dublar https://x') as any).skill).toBe('dublar');
   });
@@ -77,7 +77,7 @@ describe('parseVideoCommand', () => {
     expect(parseVideoCommand('transcrevendo bar')).toEqual({ ok: false, error: expect.stringContaining('explicativo') });
   });
 
-  it('accepts reel (delega pra skill reel-edita-inema)', () => {
+  it('accepts reel (delega pra skill reel-edita-ARCKHÉ)', () => {
     const r = parseVideoCommand('reel /home/nei/avatares/joao.mp4') as any;
     expect(r.ok).toBe(true);
     expect(r.skill).toBe('reel');
@@ -95,35 +95,35 @@ describe('parseVideoCommand', () => {
   });
 });
 
-describe('buildInemavoxPrompt', () => {
-  it('transcrever: cita o inemavox (nêo video-explicativo) e o contrato RESULT com .txt', () => {
-    const p = buildInemavoxPrompt({ skill: 'transcrever', input: 'https://x' });
-    expect(p).toContain('inemavox');
+describe('buildARCKHÉvoxPrompt', () => {
+  it('transcrever: cita o ARCKHÉvox (nêo video-explicativo) e o contrato RESULT com .txt', () => {
+    const p = buildARCKHÉvoxPrompt({ skill: 'transcrever', input: 'https://x' });
+    expect(p).toContain('ARCKHÉvox');
     expect(p).toContain('transcrever_v1.py');
     expect(p).not.toContain('video-explicativo');
     expect(p).toContain('RESULT:');
     expect(p).toContain('.txt');
   });
 
-  it('dublar: cita o inemavox e dublar_pro_v5.py, contrato RESULT com .mp4', () => {
-    const p = buildInemavoxPrompt({ skill: 'dublar', input: 'https://x' });
-    expect(p).toContain('inemavox');
+  it('dublar: cita o ARCKHÉvox e dublar_pro_v5.py, contrato RESULT com .mp4', () => {
+    const p = buildARCKHÉvoxPrompt({ skill: 'dublar', input: 'https://x' });
+    expect(p).toContain('ARCKHÉvox');
     expect(p).toContain('dublar_pro_v5.py');
     expect(p).not.toContain('video-explicativo');
     expect(p).toContain('RESULT:');
   });
 
   it('com outPath: emite RENDER: e nêo RESULT:, como no modo background dos vídeos', () => {
-    const p = buildInemavoxPrompt({ skill: 'transcrever', input: 'https://x' }, '/out/t1.txt');
+    const p = buildARCKHÉvoxPrompt({ skill: 'transcrever', input: 'https://x' }, '/out/t1.txt');
     expect(p).toContain('RENDER: /out/t1.txt');
     expect(p).not.toContain('RESULT:');
   });
 });
 
 describe('buildReelPrompt', () => {
-  it('cita a skill reel-edita-inema (nêo video-explicativo direto) e o caminho do avatar', () => {
+  it('cita a skill reel-edita-ARCKHÉ (nêo video-explicativo direto) e o caminho do avatar', () => {
     const p = buildReelPrompt({ skill: 'reel', input: '/home/nei/avatares/joao.mp4' });
-    expect(p).toContain('reel-edita-inema');
+    expect(p).toContain('reel-edita-ARCKHÉ');
     expect(p).toContain('/home/nei/avatares/joao.mp4');
     expect(p).not.toContain('Use a skill `video-explicativo`');
     expect(p).toContain('RESULT:');
@@ -200,7 +200,7 @@ describe('buildVideoPrompt', () => {
   });
 
   it('uses the right skill slug for curso and demo', () => {
-    expect(buildVideoPrompt({ skill: 'curso', input: 'http://x', vertical: false })).toContain('videos-cursos-inema');
+    expect(buildVideoPrompt({ skill: 'curso', input: 'http://x', vertical: false })).toContain('videos-cursos-ARCKHÉ');
     expect(buildVideoPrompt({ skill: 'demo', input: 'http://x', vertical: false })).toContain('video-demonstrativo');
   });
 });

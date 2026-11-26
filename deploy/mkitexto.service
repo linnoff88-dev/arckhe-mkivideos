@@ -1,7 +1,7 @@
 [Unit]
 # SEGUNDA INSTÂNCIA do mkivideos — mesmo binário, fila separada.
 #
-# Por que existir: transcrever/dublar (inemavox: download + Whisper + clonagem de voz) são
+# Por que existir: transcrever/dublar (ARCKHÉvox: download + Whisper + clonagem de voz) são
 # produtos de TEXTO/ÁUDIO, curtos (minutos), enquanto um render de vídeo leva ~15min. Numa fila
 # única, FIFO e concorrência 1, um pedido de 2min ficava atrás de horas de render — inviável pro
 # uso real ("me dá o texto disso agora").
@@ -12,7 +12,7 @@
 # Gargalos são diferentes: o render satura CPU (captura de frames no Chrome; a GPU só acelera
 # encode/TTS), enquanto transcrição/dublagem saturam GPU. Rodar as duas em paralelo é a APOSTA
 # deste desenho — MEDIR antes de aumentar concorrência.
-Description=mkitexto — fila de texto/áudio (transcrever, dublar via inemavox)
+Description=mkitexto — fila de texto/áudio (transcrever, dublar via ARCKHÉvox)
 After=network.target
 
 [Service]
@@ -24,7 +24,7 @@ Environment=PATH=%h/.local/bin:%h/.nvm/versions/node/current/bin:/usr/local/bin:
 Environment=MKIVIDEOS_DB=%h/projetos/mkivideos/mkitexto.db
 Environment=MKIVIDEOS_CONCURRENCY=1
 Environment=MKIVIDEOS_RENDER_DIR=%h/projetos/mkivideos/textos
-ExecStart=/usr/bin/node %h/projetos/mkivideos/dist/cli.js run --port 3143 --token inemadash
+ExecStart=/usr/bin/node %h/projetos/mkivideos/dist/cli.js run --port 3143 --token ARCKHÉdash
 Restart=on-failure
 RestartSec=5
 

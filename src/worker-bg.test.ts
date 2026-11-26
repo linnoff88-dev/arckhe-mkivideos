@@ -2,7 +2,7 @@ import { describe, it, expect, beforeEach } from 'vitest';
 
 import {
   buildVideoPrompt,
-  buildInemavoxPrompt,
+  buildARCKHÉvoxPrompt,
   extractRenderTarget,
   buildOutputName,
   slugify,
@@ -60,9 +60,9 @@ describe('buildVideoPrompt (modo background+poll)', () => {
   });
 });
 
-describe('buildInemavoxPrompt (modo background+poll)', () => {
+describe('buildARCKHÉvoxPrompt (modo background+poll)', () => {
   it('com outPath: instrui a convençêo `|| touch <alvo>.err` pro marcador de falha', () => {
-    const p = buildInemavoxPrompt({ skill: 'transcrever', input: 'https://x' }, '/r/mkivideo-1-16.txt');
+    const p = buildARCKHÉvoxPrompt({ skill: 'transcrever', input: 'https://x' }, '/r/mkivideo-1-16.txt');
     expect(p).toContain('|| touch "/r/mkivideo-1-16.txt.err"');
     expect(p).toContain('/r/mkivideo-1-16.txt.log');
     expect(p).toContain('RENDER: /r/mkivideo-1-16.txt');

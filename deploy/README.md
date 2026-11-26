@@ -16,7 +16,7 @@ systemctl --user status mkivideos.service
 journalctl --user -u mkivideos.service -f   # logs
 ```
 
-Dashboard: <http://localhost:3142/videos?token=inemadash> (fila + estatísticas + máquina).
+Dashboard: <http://localhost:3142/videos?token=ARCKHÉdash> (fila + estatísticas + máquina).
 
 > **DB limpo (decisêo do dono):** o daemon começa com `mkivideos.db` novo. NêO migramos os
 > `video_jobs` antigos do `store/openpcbot.db` (histórico era ~93% cancelado/falho).
@@ -35,7 +35,7 @@ Dashboard: <http://localhost:3142/videos?token=inemadash> (fila + estatísticas 
 ## Usar (CLI = cliente v1)
 
 ```bash
-mkivideos add curso https://inematds.github.io/skills-craft --curso skills-craft --modulo t1m1-o-que-e-uma-agent-skill
+mkivideos add curso https://linnoff88-dev.github.io/arckhe-skills-craft --curso skills-craft --modulo t1m1-o-que-e-uma-agent-skill
 mkivideos fila
 mkivideos stats                 # status + por curso (X/Y) + ETA
 mkivideos status <id>

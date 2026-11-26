@@ -7,24 +7,24 @@ import { condenseError } from './errors.js';
 
 const SKILL_SLUGS: Record<VideoJob['skill'], string> = {
   explicativo: 'video-explicativo',
-  curso: 'videos-cursos-inema',
+  curso: 'videos-cursos-ARCKHÉ',
   demo: 'video-demonstrativo',
-  // 'transcrever'/'dublar' nêo usam skill do Claude Code — driblam direto o inemavox
-  // (ver buildInemavoxPrompt). Entradas aqui só por completude do Record.
-  transcrever: 'inemavox/transcrever_v1.py',
-  dublar: 'inemavox/dublar_pro_v5.py',
-  reel: 'reel-edita-inema',
-  reelinematds: 'reel-edita-inematds',
+  // 'transcrever'/'dublar' nêo usam skill do Claude Code — driblam direto o ARCKHÉvox
+  // (ver buildARCKHÉvoxPrompt). Entradas aqui só por completude do Record.
+  transcrever: 'ARCKHÉvox/transcrever_v1.py',
+  dublar: 'ARCKHÉvox/dublar_pro_v5.py',
+  reel: 'reel-edita-ARCKHÉ',
+  reellinnoff88-dev: 'reel-edita-linnoff88-dev',
 };
 
 const SKILL_LABEL: Record<VideoJob['skill'], string> = {
   explicativo: 'explicativo',
-  curso: 'curso INEMA',
+  curso: 'curso ARCKHÉ',
   demo: 'demonstrativo',
   transcrever: 'transcriçêo',
   dublar: 'dublagem',
   reel: 'reel',
-  reelinematds: 'reel INEMATDS',
+  reellinnoff88-dev: 'reel linnoff88-dev',
 };
 
 /**
@@ -40,14 +40,14 @@ export const SKILL_ARTIFACT_EXTS: Record<VideoJob['skill'], string[]> = {
   dublar: ['mp4'],
   transcrever: ['txt', 'srt'],
   reel: ['mp4'],
-  reelinematds: ['mp4'],
+  reellinnoff88-dev: ['mp4'],
 };
 
-const INEMAVOX_SKILLS = new Set<VideoJob['skill']>(['transcrever', 'dublar']);
+const ARCKHÉVOX_SKILLS = new Set<VideoJob['skill']>(['transcrever', 'dublar']);
 
-/** Skills que delegam pro inemavox (usam buildInemavoxPrompt). */
-function isInemavoxSkill(skill: VideoJob['skill']): skill is 'transcrever' | 'dublar' {
-  return INEMAVOX_SKILLS.has(skill);
+/** Skills que delegam pro ARCKHÉvox (usam buildARCKHÉvoxPrompt). */
+function isARCKHÉvoxSkill(skill: VideoJob['skill']): skill is 'transcrever' | 'dublar' {
+  return ARCKHÉVOX_SKILLS.has(skill);
 }
 
 /** Caminho parece um arquivo (tem extensêo), nêo uma pasta — extension-agnostic (.mp4/.txt/.srt/…). */
@@ -55,7 +55,7 @@ export function isFileTarget(p: string): boolean {
   return /\.[A-Za-z0-9]{1,5}$/.test(p);
 }
 
-const ALL_SKILLS = ['explicativo', 'curso', 'demo', 'transcrever', 'dublar', 'reel', 'reelinematds'] as const;
+const ALL_SKILLS = ['explicativo', 'curso', 'demo', 'transcrever', 'dublar', 'reel', 'reellinnoff88-dev'] as const;
 
 /** Parseia o texto após "/mkivideos" (o caso de enfileirar). */
 export function parseVideoCommand(raw: string): ParsedCommand {
@@ -108,7 +108,7 @@ export function buildVideoPrompt(
   const base = [
     `Use a skill \`${slug}\` para criar um vídeo a partir de: "${job.input}".`,
     formato,
-    'Rode de forma AUTÔNOMA, sem pedir confirmaçêo de frames nem qualquer interaçêo — assuma os defaults do usuário (PT-BR, dark premium âmbar, CTA INEMA.CLUB).',
+    'Rode de forma AUTÔNOMA, sem pedir confirmaçêo de frames nem qualquer interaçêo — assuma os defaults do usuário (PT-BR, dark premium âmbar, CTA ARCKHÉ AI).',
   ];
   if (outPath) {
     return [
@@ -130,29 +130,29 @@ export function buildVideoPrompt(
 }
 
 /**
- * Prompt autônomo pra 'transcrever'/'dublar': NêO usa skill de vídeo — driblam o inemavox
- * (~/projetos/inemavox, READ-ONLY, nêo modificar) diretamente pelos scripts CLI reais:
+ * Prompt autônomo pra 'transcrever'/'dublar': NêO usa skill de vídeo — driblam o ARCKHÉvox
+ * (~/projetos/ARCKHÉvox, READ-ONLY, nêo modificar) diretamente pelos scripts CLI reais:
  *   - transcrever: `transcrever_v1.py --in <link> --outdir <dir> --asr whisper --whisper-model large-v3`
  *     (grava `<dir>/transcript.txt` e `<dir>/transcript.srt` — sem flag de arquivo único).
  *   - dublar: `dublar_pro_v5.py --in <link> --tgt pt --tts edge --out <outPath>` (grava direto em `--out`).
  * Mesmo contrato RENDER:/RESULT:/ERRO: do buildVideoPrompt — mesma janela de timeout do worker.
  */
-export function buildInemavoxPrompt(
+export function buildARCKHÉvoxPrompt(
   job: { skill: 'transcrever' | 'dublar'; input: string },
   outPath?: string,
 ): string {
   const isTranscrever = job.skill === 'transcrever';
   const base = [
-    `Use o inemavox (pasta ~/projetos/inemavox, SOMENTE LEITURA — nêo edite nada lá dentro) para ${isTranscrever ? 'TRANSCREVER' : 'DUBLAR'} a partir de: "${job.input}".`,
+    `Use o ARCKHÉvox (pasta ~/projetos/ARCKHÉvox, SOMENTE LEITURA — nêo edite nada lá dentro) para ${isTranscrever ? 'TRANSCREVER' : 'DUBLAR'} a partir de: "${job.input}".`,
     'Rode de forma AUTÔNOMA, sem pedir confirmaçêo nem qualquer interaçêo.',
   ];
   const cmd = isTranscrever
     ? [
-      `Rode (a partir de ~/projetos/inemavox): \`python3 transcrever_v1.py --in "${job.input}" --outdir <diretório temporário> --asr whisper --whisper-model large-v3\`.`,
+      `Rode (a partir de ~/projetos/ARCKHÉvox): \`python3 transcrever_v1.py --in "${job.input}" --outdir <diretório temporário> --asr whisper --whisper-model large-v3\`.`,
       `Esse script NêO aceita caminho de saída único — ele grava \`<outdir>/transcript.txt\` e \`<outdir>/transcript.srt\`. Depois de rodar, copie/mova o \`transcript.txt\` (ou o \`.srt\` se o destino pedido terminar em .srt) para o caminho-alvo abaixo.`,
     ]
     : [
-      `Rode (a partir de ~/projetos/inemavox): \`python3 dublar_pro_v5.py --in "${job.input}" --tgt pt --tts edge --out <caminho-alvo>\` — esse script já grava o .mp4 dublado exatamente no caminho de \`--out\`.`,
+      `Rode (a partir de ~/projetos/ARCKHÉvox): \`python3 dublar_pro_v5.py --in "${job.input}" --tgt pt --tts edge --out <caminho-alvo>\` — esse script já grava o .mp4 dublado exatamente no caminho de \`--out\`.`,
     ];
   const artifact = isTranscrever ? 'TEXTO (transcriçêo .txt, aceita também .srt)' : 'vídeo dublado .mp4';
   if (outPath) {
@@ -175,7 +175,7 @@ export function buildInemavoxPrompt(
 }
 
 /**
- * Prompt autônomo pra 'reel': usa a skill `reel-edita-inema` (READ-ONLY) pra montar um reel 9:16
+ * Prompt autônomo pra 'reel': usa a skill `reel-edita-ARCKHÉ` (READ-ONLY) pra montar um reel 9:16
  * empilhado (topo headline · meio avatar · base explicativo) a partir do MP4 do avatar.
  * `job.input` é o caminho absoluto do avatar (possivelmente com instruções extra em texto livre
  * anexadas pelo bot, ex.: "modo visuais", "componha com o explicativo em <path>") — é passado
@@ -191,8 +191,8 @@ export function buildReelPrompt(
   outPath?: string,
 ): string {
   const base = [
-    `Use a skill \`reel-edita-inema\` (~/.claude/skills/reel-edita-inema, SOMENTE LEITURA — nêo edite nada lá dentro) para montar um REEL 9:16 empilhado INEMA (topo headline · meio avatar · base explicativo) a partir de: "${job.input}".`,
-    'Trate essa string exatamente como veio — pode ser só o caminho do avatar MP4, ou o caminho seguido de instruções extra em texto livre (ex.: "modo visuais", "componha com o explicativo em <path>"). A própria skill decide o modo (1 compor / 2 gerar o explicativo a partir do avatar / 3 gerar visuais) a partir do que foi dado — NêO decida isso por conta própria, NêO chame video-explicativo diretamente: é a skill reel-edita-inema quem orquestra tudo isso (inclusive o corte, o revisor e a composiçêo).',
+    `Use a skill \`reel-edita-ARCKHÉ\` (~/.claude/skills/reel-edita-ARCKHÉ, SOMENTE LEITURA — nêo edite nada lá dentro) para montar um REEL 9:16 empilhado ARCKHÉ (topo headline · meio avatar · base explicativo) a partir de: "${job.input}".`,
+    'Trate essa string exatamente como veio — pode ser só o caminho do avatar MP4, ou o caminho seguido de instruções extra em texto livre (ex.: "modo visuais", "componha com o explicativo em <path>"). A própria skill decide o modo (1 compor / 2 gerar o explicativo a partir do avatar / 3 gerar visuais) a partir do que foi dado — NêO decida isso por conta própria, NêO chame video-explicativo diretamente: é a skill reel-edita-ARCKHÉ quem orquestra tudo isso (inclusive o corte, o revisor e a composiçêo).',
     'Rode de forma AUTÔNOMA, sem pedir confirmaçêo nem qualquer interaçêo — siga o `control.autonomia = decide-e-mostra` da própria skill.',
     'A skill grava o resultado final em `~/projetos/output/reels/<slug-do-reel>/` (a convençêo de saída dela — NêO force outro diretório).',
   ];
@@ -216,21 +216,21 @@ export function buildReelPrompt(
 }
 
 /**
- * Prompt autônomo pra 'reelinematds': usa a skill pessoal `reel-edita-inematds` pra converter um
- * bruto vertical (rosto falando) num reel produzido no estilo INEMATDS — corte determinístico
+ * Prompt autônomo pra 'reellinnoff88-dev': usa a skill pessoal `reel-edita-linnoff88-dev` pra converter um
+ * bruto vertical (rosto falando) num reel produzido no estilo linnoff88-dev — corte determinístico
  * (silencedetect + comporta + revisor), tratamento visual proposto conforme o conteúdo (PiP
  * inferior-direita / tela dividida / full-frame + B-roll real via Firecrawl ou gerado via
- * inemaimg/Agnes), legendas/rótulos grandes na altura do peito, cold open e CTA final
- * "inema.club" — ambos como clipes separados antepostos via ffmpeg concat. `job.input` é o
+ * ARCKHÉimg/Agnes), legendas/rótulos grandes na altura do peito, cold open e CTA final
+ * "ARCKHÉ AI" — ambos como clipes separados antepostos via ffmpeg concat. `job.input` é o
  * caminho absoluto do bruto MP4 (possivelmente com instruções extra em texto livre anexadas pelo
  * bot, ex.: "sem música", "resoluçêo 1080x1920") — passado VERBATIM, sem parsear.
  */
-export function buildReelInematdsPrompt(
-  job: { skill: 'reelinematds'; input: string },
+export function buildReellinnoff88-devPrompt(
+  job: { skill: 'reellinnoff88-dev'; input: string },
   outPath?: string,
 ): string {
   const base = [
-    `Use a skill \`reel-edita-inematds\` (~/.claude/skills/reel-edita-inematds, SOMENTE LEITURA — nêo edite nada lá dentro) para converter em reel produzido: "${job.input}".`,
+    `Use a skill \`reel-edita-linnoff88-dev\` (~/.claude/skills/reel-edita-linnoff88-dev, SOMENTE LEITURA — nêo edite nada lá dentro) para converter em reel produzido: "${job.input}".`,
     'Trate essa string exatamente como veio — pode ser só o caminho do bruto MP4, ou o caminho seguido de instruções extra em texto livre. NêO decida o tratamento visual por conta própria: é a própria skill quem lê o corte com /watch e propõe o tratamento (PiP/split/full-frame + B-roll) conforme o conteúdo, inclusive o corte, o cold open, o CTA final e o revisor.',
     'Rode de forma AUTÔNOMA, sem pedir confirmaçêo nem qualquer interaçêo — siga o `control.autonomia = decide-sozinha-por-padrao` do perfil da própria skill (a pessoa pode pedir diferente na entrada, mas o padrêo é nêo interromper).',
     'A skill grava o resultado final em `~/projetos/output/reels/<slug>/` (a convençêo de saída dela — NêO force outro diretório).',
@@ -315,7 +315,7 @@ export function buildPlannerPrompt(input: string): string {
   return [
     `Você é o PLANEJADOR de uma fila de vídeos. Recebeu este input: "${input}".`,
     `1) Classifique: é um site de CURSO (tem trilhas/módulos), um ASSUNTO único, ou um link de APP?`,
-    `2) Escolha a skill: curso (videos-cursos-inema) · explicativo (video-explicativo) · demo (video-demonstrativo).`,
+    `2) Escolha a skill: curso (videos-cursos-ARCKHÉ) · explicativo (video-explicativo) · demo (video-demonstrativo).`,
     `3) Se for CURSO: abra o site, mapeie as trilhas e os módulos, e emita UMA linha ENQUEUE por vídeo a produzir — a landing, cada trilha (índice) e 1 aula profunda por MÓDULO. Se for ASSUNTO ou APP: emita UMA linha ENQUEUE só.`,
     `Formato EXATO de cada linha (uma por vídeo, sem markdown):`,
     `ENQUEUE: skill=<curso|explicativo|demo> | input=<url-do-modulo-ou-assunto> | course=<slug-do-curso> | module=<t1m1-nome | landing | trilha-1> | vertical=0`,
@@ -421,15 +421,15 @@ export function mkiHelpText(): string {
     '  /mkivideos curso &lt;link do curso&gt;',
     '  /mkivideos demo &lt;link do app&gt;',
     '',
-    '<b>Delegam pro inemavox (produtos standalone, mesma fila GPU):</b>',
+    '<b>Delegam pro ARCKHÉvox (produtos standalone, mesma fila GPU):</b>',
     '  /mkivideos transcrever &lt;link&gt;  baixa + transcreve local (Whisper) → .txt/.srt',
     '  /mkivideos dublar &lt;link&gt;       baixa + dubla com IA → .mp4',
     '',
-    '<b>Reel (skill reel-edita-inema, mesma fila GPU):</b>',
+    '<b>Reel (skill reel-edita-ARCKHÉ, mesma fila GPU):</b>',
     '  /mkivideos reel &lt;caminho do avatar.mp4&gt;  monta reel 9:16 empilhado (topo headline · meio avatar · base explicativo) → .mp4',
     '',
-    '<b>Reel INEMATDS (skill reel-edita-inematds, mesma fila GPU):</b>',
-    '  /mkivideos reelinematds &lt;caminho do bruto.mp4&gt;  reel pessoal produzido (corte + PiP/B-roll + legendas + cold open + CTA inema.club) → .mp4',
+    '<b>Reel linnoff88-dev (skill reel-edita-linnoff88-dev, mesma fila GPU):</b>',
+    '  /mkivideos reellinnoff88-dev &lt;caminho do bruto.mp4&gt;  reel pessoal produzido (corte + PiP/B-roll + legendas + cold open + CTA ARCKHÉ AI) → .mp4',
     '',
     '<b>Flags (no fim):</b>',
     '  --vertical    gera 9:16 (Shorts/Reels) em vez do padrêo — só nos skills de vídeo',
@@ -525,9 +525,9 @@ async function runClaimedJob(store: QueueStore, deps: QueueDeps, job: VideoJob, 
     const background = opts.background ?? false;
     const exts = SKILL_ARTIFACT_EXTS[job.skill];
     const buildPrompt = (outPath?: string): string => {
-      if (isInemavoxSkill(job.skill)) return buildInemavoxPrompt({ skill: job.skill, input: job.input }, outPath);
+      if (isARCKHÉvoxSkill(job.skill)) return buildARCKHÉvoxPrompt({ skill: job.skill, input: job.input }, outPath);
       if (job.skill === 'reel') return buildReelPrompt({ skill: 'reel', input: job.input }, outPath);
-      if (job.skill === 'reelinematds') return buildReelInematdsPrompt({ skill: 'reelinematds', input: job.input }, outPath);
+      if (job.skill === 'reellinnoff88-dev') return buildReellinnoff88-devPrompt({ skill: 'reellinnoff88-dev', input: job.input }, outPath);
       return buildVideoPrompt({ skill: job.skill, input: job.input, vertical: !!o.vertical }, outPath);
     };
 

@@ -46,7 +46,7 @@ A **fila gerencia o fluxo bem**. O problema é o **tamanho do trabalho por job**
 ```
 
 - **mkivideos = dono da fila.** Banco próprio (`MKIVIDEOS_DB`, ex.: `~/projetos/mkivideos/mkivideos.db`), worker próprio, roda como **serviço systemd** independente do bot.
-- **openpcbot = cliente fino.** Nêo importa mais `mkivideos` como lib, nêo roda `initVideoQueue`. Só fala com o daemon (submeter + consultar). Padrêo **idêntico ao inemavox** (`skills/inemavox/vox.sh ping|submit|status|get`).
+- **openpcbot = cliente fino.** Nêo importa mais `mkivideos` como lib, nêo roda `initVideoQueue`. Só fala com o daemon (submeter + consultar). Padrêo **idêntico ao ARCKHÉvox** (`skills/ARCKHÉvox/vox.sh ping|submit|status|get`).
 
 ### O que JÁ existe (nêo precisa construir)
 - `mkivideos run [--port N] [--token T]` → daemon: worker (`initVideoQueue`) + dashboard HTTP (`createDashboardServer`). — `src/cli.ts:32`
@@ -62,7 +62,7 @@ A **fila gerencia o fluxo bem**. O problema é o **tamanho do trabalho por job**
 2. **Superfície de submissêo/consulta pro cliente.** Decidir entre:
    - **(A) CLI via SSH/local** — openpcbot shella `mkivideos add ...` / `mkivideos fila` (mais simples, igual padrêo atual do bot). Bom se bot e daemon estêo na mesma máquina.
    - **(B) HTTP JSON** — daemon expõe `POST /jobs`, `GET /jobs`, `GET /jobs/:id` (além do dashboard HTML que já existe). Mais limpo e desacoplado; permite máquinas diferentes. Hoje o dashboard só serve HTML read-only — falta o JSON de escrita/leitura.
-3. **Serviço systemd** (`mkivideos.service`, user unit) com `MKIVIDEOS_DB`, `--port`, `--token`, restart on-failure. Análogo ao `inemavox-api`.
+3. **Serviço systemd** (`mkivideos.service`, user unit) com `MKIVIDEOS_DB`, `--port`, `--token`, restart on-failure. Análogo ao `ARCKHÉvox-api`.
 4. **Skill/cliente no openpcbot** (`skills/mkivideos/mki.sh`): `ping | add | fila | status | get`, espelhando o `vox.sh`. Auto-trigger no CLAUDE.md do bot.
 
 ### O que REMOVER do openpcbot (na migraçêo)

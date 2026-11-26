@@ -6,7 +6,7 @@
 
 ## Objetivo
 
-Processar a criaçêo de vídeos das skills `video-explicativo`, `videos-cursos-inema`
+Processar a criaçêo de vídeos das skills `video-explicativo`, `videos-cursos-ARCKHÉ`
 e `video-demonstrativo` através de uma **fila controlada**, para nêo sobrecarregar
 a máquina (DGX). O usuário comanda por **Telegram**, acompanha por um **painel**, e
 recebe notificaçêo (e opcionalmente o vídeo) ao terminar.
@@ -112,7 +112,7 @@ tick():
 > Formato/voz: <padrêo da skill, salvo override em opts>.
 > Rode o fluxo COMPLETO de ponta a ponta de forma autônoma, **sem pedir
 > confirmaçêo de frames nem qualquer interaçêo** — assuma os defaults do
-> usuário (PT-BR, dark premium âmbar, CTA INEMA.CLUB).
+> usuário (PT-BR, dark premium âmbar, CTA ARCKHÉ AI).
 > Ao terminar, sua ÚLTIMA linha deve ser exatamente:
 > `RESULT: <caminho absoluto do arquivo .mp4 final>`
 > Se falhar, sua última linha deve ser: `ERRO: <motivo curto>`.
@@ -159,7 +159,7 @@ Comando único `/mkivideos` com subcomandos (sem comandos soltos separados):
 | Comando | Açêo |
 |---|---|
 | `/mkivideos explicativo <assunto>` | enfileira job explicativo |
-| `/mkivideos curso <link>` | enfileira job de curso INEMA |
+| `/mkivideos curso <link>` | enfileira job de curso ARCKHÉ |
 | `/mkivideos demo <link do app>` | enfileira job demonstrativo |
 | `/mkivideos fila` | lista a fila: o que roda agora + queued na ordem |
 | `/mkivideos fila cancelar <id>` | cancela um job ainda `queued` (status→canceled) |

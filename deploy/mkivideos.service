@@ -10,7 +10,7 @@ Environment=PATH=%h/.local/bin:%h/.nvm/versions/node/current/bin:/usr/local/bin:
 Environment=MKIVIDEOS_DB=%h/projetos/mkivideos/mkivideos.db
 Environment=MKIVIDEOS_CONCURRENCY=1
 Environment=MKIVIDEOS_RENDER_DIR=%h/projetos/mkivideos/renders
-ExecStart=/usr/bin/node %h/projetos/mkivideos/dist/cli.js run --port 3142 --token inemadash
+ExecStart=/usr/bin/node %h/projetos/mkivideos/dist/cli.js run --port 3142 --token ARCKHÉdash
 Restart=on-failure
 RestartSec=5
 
