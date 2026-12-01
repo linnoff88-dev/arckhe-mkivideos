@@ -1,6 +1,6 @@
 // mkivideos — motor portável de fila de vídeos.
 // Núcleo (puro + worker) e contratos. O store SQLite default fica em
-// `mkivideos/sqlite-store` (import separado pra nêo forçar better-sqlite3
+// `arckhe-mkivideos/sqlite-store` (import separado pra nêo forçar better-sqlite3
 // em hosts que tragam o próprio store).
 
 export {

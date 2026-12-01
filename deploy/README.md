@@ -25,7 +25,7 @@ Dashboard: <http://localhost:3142/videos?token=ARCKHÉdash> (fila + estatística
 
 | Var | Default | O quê |
 |---|---|---|
-| `MKIVIDEOS_DB` | `~/projetos/mkivideos/mkivideos.db` | banco SQLite da fila |
+| `MKIVIDEOS_DB` | `~/projetos/arckhe-mkivideos/mkivideos.db` | banco SQLite da fila |
 | `MKIVIDEOS_CONCURRENCY` | `1` | quantos vídeos renderizam ao mesmo tempo |
 | `MKIVIDEOS_RENDER_DIR` | `renders` | pasta-base dos `.mp4` |
 

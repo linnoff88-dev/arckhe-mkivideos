@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Acompanha os jobs #1 (N8N) e #2 (MAKE) no daemon até done/failed. Sai (notifica) no fim.
 set -u
-MKI=/home/nmaldaner/projetos/openpcbot/skills/mkivideos/mki.sh
+MKI=/home/nmaldaner/projetos/openpcbot/skills/arckhe-mkivideos/mki.sh
 LOG=/tmp/mki-track.log
 : > "$LOG"
 say(){ echo "[$(date +%H:%M:%S)] $*" | tee -a "$LOG"; }

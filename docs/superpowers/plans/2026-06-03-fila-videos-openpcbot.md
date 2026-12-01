@@ -899,11 +899,11 @@ git commit -m "feat(video-queue): start the video queue worker at boot"
 ## Task 7: Documentar no README do mkivideos + atualizar GitHub
 
 **Files:**
-- Modify: `~/projetos/mkivideos/README.md`
+- Modify: `~/projetos/arckhe-mkivideos/README.md`
 
 - [ ] **Step 1: Reescrever o README**
 
-Substitua `~/projetos/mkivideos/README.md` por:
+Substitua `~/projetos/arckhe-mkivideos/README.md` por:
 
 ```markdown
 # mkivideos

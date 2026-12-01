@@ -45,7 +45,7 @@ A **fila gerencia o fluxo bem**. O problema é o **tamanho do trabalho por job**
                                           └──────────────────────────┘
 ```
 
-- **mkivideos = dono da fila.** Banco próprio (`MKIVIDEOS_DB`, ex.: `~/projetos/mkivideos/mkivideos.db`), worker próprio, roda como **serviço systemd** independente do bot.
+- **mkivideos = dono da fila.** Banco próprio (`MKIVIDEOS_DB`, ex.: `~/projetos/arckhe-mkivideos/mkivideos.db`), worker próprio, roda como **serviço systemd** independente do bot.
 - **openpcbot = cliente fino.** Nêo importa mais `mkivideos` como lib, nêo roda `initVideoQueue`. Só fala com o daemon (submeter + consultar). Padrêo **idêntico ao ARCKHÉvox** (`skills/ARCKHÉvox/vox.sh ping|submit|status|get`).
 
 ### O que JÁ existe (nêo precisa construir)
@@ -63,7 +63,7 @@ A **fila gerencia o fluxo bem**. O problema é o **tamanho do trabalho por job**
    - **(A) CLI via SSH/local** — openpcbot shella `mkivideos add ...` / `mkivideos fila` (mais simples, igual padrêo atual do bot). Bom se bot e daemon estêo na mesma máquina.
    - **(B) HTTP JSON** — daemon expõe `POST /jobs`, `GET /jobs`, `GET /jobs/:id` (além do dashboard HTML que já existe). Mais limpo e desacoplado; permite máquinas diferentes. Hoje o dashboard só serve HTML read-only — falta o JSON de escrita/leitura.
 3. **Serviço systemd** (`mkivideos.service`, user unit) com `MKIVIDEOS_DB`, `--port`, `--token`, restart on-failure. Análogo ao `ARCKHÉvox-api`.
-4. **Skill/cliente no openpcbot** (`skills/mkivideos/mki.sh`): `ping | add | fila | status | get`, espelhando o `vox.sh`. Auto-trigger no CLAUDE.md do bot.
+4. **Skill/cliente no openpcbot** (`skills/arckhe-mkivideos/mki.sh`): `ping | add | fila | status | get`, espelhando o `vox.sh`. Auto-trigger no CLAUDE.md do bot.
 
 ### O que REMOVER do openpcbot (na migraçêo)
 - `src/index.ts:112–131` (bloco `initVideoQueue` + worker in-process) e o `failStaleRunningJobs()` do boot.
@@ -87,7 +87,7 @@ A **fila gerencia o fluxo bem**. O problema é o **tamanho do trabalho por job**
 1. Decidir itens 1 e 2 acima (desbloqueiam tudo).
 2. Implementar o **worker background+poll** (P7) — é o que de fato faz o curso profundo terminar.
 3. Expor a superfície de cliente (CLI ou HTTP) + `mkivideos.service` systemd.
-4. Criar `skills/mkivideos/mki.sh` no openpcbot e migrar o handler `/mkivideos`.
+4. Criar `skills/arckhe-mkivideos/mki.sh` no openpcbot e migrar o handler `/mkivideos`.
 5. Remover o motor in-process do bot (item "REMOVER" acima) e rebuildar o bot.
 6. Smoke test: 1 job leve (landing/overview) ponta a ponta via cliente → daemon → entrega no Telegram.
 

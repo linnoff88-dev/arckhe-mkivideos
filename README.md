@@ -1,8 +1,8 @@
 ï»¿# mkivideos
 
 <div align="center">
-  <img src="capa/logo.svg" alt="Arckhé AI" height="48" />
-  <p><strong>Arckhé AI</strong></p>
+  <img src="capa/logo.svg" alt="ARCKHÉ AI" height="48" />
+  <p><strong>ARCKHÉ AI</strong></p>
 </div>
 
 
@@ -204,7 +204,7 @@ Requer Node 20+. O `SqliteQueueStore` usa `better-sqlite3` (binêÂ¡rio nativ
 
 ```ts
 import { initVideoQueue, parseVideoCommand, formatQueueList, mkiHelpText } from 'mkivideos';
-import { SqliteQueueStore } from 'mkivideos/sqlite-store'; // ou seu prêÂ³prio QueueStore
+import { SqliteQueueStore } from 'arckhe-mkivideos/sqlite-store'; // ou seu prêÂ³prio QueueStore
 
 const store = new SqliteQueueStore('/data/fila.db');
 
@@ -285,10 +285,10 @@ vocêÂª mesmo ê¢â¬â veja [Uso como biblioteca](#uso-como-bibliote
 
 ## Dashboard portêÂ¡vel
 
-Desde a **v0.2.0** o painel êÂ© parte do pacote (`mkivideos/dashboard`) ê¢â¬â qualquer host ganha:
+Desde a **v0.2.0** o painel êÂ© parte do pacote (`arckhe-mkivideos/dashboard`) ê¢â¬â qualquer host ganha:
 
 ```ts
-import { createDashboardServer, getVideoDashboardHtml } from 'mkivideos/dashboard';
+import { createDashboardServer, getVideoDashboardHtml } from 'arckhe-mkivideos/dashboard';
 
 // (a) servidor standalone sem dependêÂªncias (node:http):
 createDashboardServer(store, { port: 3141, token: 'segredo' });
@@ -322,10 +322,10 @@ Exports principais (`import { ê¢â¬Â¦ } from 'mkivideos'`):
 
 Tipos: `VideoJob` (+ `course`/`module`/`render_target`), `EnqueueInput`, `QueueStore` (+ `runningCount`/`listRunning`/`setRenderTarget`/`stats`), `QueueDeps` (+ `waitForFile?`), `QueueStats`, `WorkerOptions`, `ParsedCommand`.
 
-Store default (`import { SqliteQueueStore } from 'mkivideos/sqlite-store'`): implementa
+Store default (`import { SqliteQueueStore } from 'arckhe-mkivideos/sqlite-store'`): implementa
 `QueueStore` com `better-sqlite3`. Construtor: `new SqliteQueueStore(path = ':memory:')`.
 
-Dashboard (`import { ê¢â¬Â¦ } from 'mkivideos/dashboard'`): `getVideoDashboardHtml(token?)` (a
+Dashboard (`import { ê¢â¬Â¦ } from 'arckhe-mkivideos/dashboard'`): `getVideoDashboardHtml(token?)` (a
 pêÂ¡gina) e `createDashboardServer(store, {port?, token?})` (servidor HTTP sem deps).
 
 Bin (`mkivideos`): runner standalone ê¢â¬â `add` êÂ· `fila` êÂ· `cancelar <id>` êÂ· `run [--port] [--token]`.
@@ -413,7 +413,7 @@ O nêÂºcleo nêÂ£o muda ê¢â¬â vocêÂª escreve sêÂ³ a
 
 O [openpcbot](https://github.com/linnoff88-dev/openpcbot) **deixou de importar o motor** (modo C ê¢â â modo A):
 removeu `initVideoQueue`/`video-store.ts`/funêÂ§êÂµes de fila e a dependêÂªncia `mkivideos`. O comando
-`/mkivideos` e o painel `/videos` agora **chamam o daemon** via `skills/mkivideos/mki.sh` (CLI) e
+`/mkivideos` e o painel `/videos` agora **chamam o daemon** via `skills/arckhe-mkivideos/mki.sh` (CLI) e
 proxy HTTP (`/api/video-jobs` ê¢â â `:3142`). O bot ficou mais leve ê¢â¬â nêÂ£o segura render nem memêÂ³ria da fila.
 
 ---
@@ -462,7 +462,7 @@ docs/superpowers/   # spec + planos de design
 - ê¢Åâ¦ **v1**: fila `/mkivideos` em produêÂ§êÂ£o no openpcbot (FIFO, 1 por vez, painel, `--pasta`,
   recuperaêÂ§êÂ£o de job êÂ³rfêÂ£o no boot).
 - ê¢Åâ¦ **Fase 2** (v0.1.0): motor extraêÂ­do para este pacote; openpcbot importa (git tag pinada).
-- ê¢Åâ¦ **v0.2.0**: **runner standalone** (bin `mkivideos`) + **dashboard portêÂ¡vel** (`mkivideos/dashboard`).
+- ê¢Åâ¦ **v0.2.0**: **runner standalone** (bin `mkivideos`) + **dashboard portêÂ¡vel** (`arckhe-mkivideos/dashboard`).
 - ê¢Åâ¦ **v0.3.0 (serviêÂ§o autêÂ´nomo):**
   - **Worker background+poll (P7)** ê¢â¬â agente dispara render destacado (`RENDER:`), worker vigia o arquivo (`waitForFile`).
   - **ConcorrêÂªncia configurêÂ¡vel** (`MKIVIDEOS_CONCURRENCY` / `--concurrency`).
@@ -484,6 +484,6 @@ Spec e planos detalhados em [`docs/superpowers/`](docs/superpowers/).
 ---
 
 <div align="center">
-  <img src="capa/logo.svg" alt="Arckhé AI" height="32" />
-  <p><strong>Arckhé AI</strong></p>
+  <img src="capa/logo.svg" alt="ARCKHÉ AI" height="32" />
+  <p><strong>ARCKHÉ AI</strong></p>
 </div>

@@ -2,7 +2,7 @@
 # Segura 2 jobs de curso e SÓ enfileira quando a máquina esvaziar (render do Pequeno Príncipe terminar).
 # Depois acompanha os jobs no daemon até done/failed. Sai (notifica) no fim.
 set -u
-MKI=/home/nmaldaner/projetos/openpcbot/skills/mkivideos/mki.sh
+MKI=/home/nmaldaner/projetos/openpcbot/skills/arckhe-mkivideos/mki.sh
 LOG=/tmp/mki-release.log
 : > "$LOG"
 say(){ echo "[$(date +%H:%M:%S)] $*" | tee -a "$LOG"; }
