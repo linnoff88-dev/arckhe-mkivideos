@@ -67,7 +67,7 @@
 
 | Projeto | O que é |
 |---|---|
-| **promptfilmes** | 📚 Curso **"Prompt Director — Imagens e CARCKHÉ com IA"**: prompts visuais p/ Midjourney v7, Sora 2, Veo 3, Runway Gen-4, Flux, Nano Banana, Seedance 2, Kling 2.5… 4 trilhas, 19 módulos, 24 páginas. [https://linnoff88-dev.github.io/arckhe-promptfilmes](https://linnoff88-dev.github.io/arckhe-/) |
+| **promptfilmes** | 📚 Curso **"Prompt Director — Imagens e CARCKHÉ com IA"**: prompts visuais p/ Midjourney v7, Sora 2, Veo 3, Runway Gen-4, Flux, Nano Banana, Seedance 2, Kling 2.5… 4 trilhas, 19 módulos, 24 páginas. [https://linnoff88-dev.github.io/arckhe-mkivideos/arckhe-promptfilmes](https://linnoff88-dev.github.io/arckhe-mkivideos/arckhe-/) |
 | **fpfilmv1** | 📚 Curso **"Freepik Film \| ARCKHÉ AI"** — trilhas 1–6 sobre fazer filme com as ferramentas de IA da Freepik. |
 
 ## E) Projetos de trabalho / marketing (geram vídeo como entregável)

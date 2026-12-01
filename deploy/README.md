@@ -35,7 +35,7 @@ Dashboard: <http://localhost:3142/videos?token=ARCKHÉdash> (fila + estatística
 ## Usar (CLI = cliente v1)
 
 ```bash
-mkivideos add curso https://linnoff88-dev.github.io/arckhe-skills-craft --curso skills-craft --modulo t1m1-o-que-e-uma-agent-skill
+mkivideos add curso https://linnoff88-dev.github.io/arckhe-mkivideos/arckhe-skills-craft --curso skills-craft --modulo t1m1-o-que-e-uma-agent-skill
 mkivideos fila
 mkivideos stats                 # status + por curso (X/Y) + ETA
 mkivideos status <id>
