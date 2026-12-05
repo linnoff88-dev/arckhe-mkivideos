@@ -42,7 +42,7 @@
 | **videos-cursos-ARCKHÉ** | vídeos de um **curso ARCKHÉ** em 3 partes: landing, trilhas, conteúdo profundo por módulo | HTML→MP4 (HyperFrames) · voz ARCKHÉvox |
 | **video-plan-editor** | **plano** de vídeo de alta performance (estratégia viral + linguagem de câmera) → `plano-edicao.json` + `RESUMO.md`; render opcional | plano + HyperFrames + b-roll flux2-klein |
 | **mestre-direcao-dinamica** (mdd) | **storyboard + prompt** de vídeo para geradores IA (Seedance/Kling/Runway/Veo/Luma): cartêo, cena, faixa do diretor, prompt final/negativo | prompts (nêo renderiza) |
-| **pixflow-motion** (pixflow) | **imagem → filme** cARCKHÉtográfico: parallax 2.5D + grain/LUT/bloom, **sem IA** (determinístico) | Depth-Anything-V2 → Three.js/WebGL → Remotion → FFmpeg |
+| **pixflow-motion** (pixflow) | **imagem → filme** cinematográfico: parallax 2.5D + grain/LUT/bloom, **sem IA** (determinístico) | Depth-Anything-V2 → Three.js/WebGL → Remotion → FFmpeg |
 | **remotion** / **remotion-best-practices** | criaçêo de vídeo em **React** (Remotion) — boas práticas e componentes | Remotion |
 | **videoprodutor** | skill **"Orquestrador"** de produçêo de vídeo | (orquestraçêo) |
 | **seedance-loop-prompt** | prompt de **vídeo em loop** (background de site) para Seedance | prompt |
@@ -51,7 +51,7 @@
 
 | Projeto (`~/projetos/…`) | O que é |
 |---|---|
-| **videoprodutor** | 🎯 **"O Produtor / Orquestrador".** Entra **um link/fonte** → sai **plano + execuçêo** de um vídeo profissional, ponta a ponta. Nêo refaz render/geraçêo: **coordena as peças que já existem** (planejamento, direçêo, prompt, imagem, voz, render) numa linha de montagem, com **Remotion** como motor unificado (camada cARCKHÉ do pixflow + 54 componentes do remotion-templates). O próprio README diz: *"~11 skills e 6 motores de vídeo espalhados, ~70% da fábrica já existe"* — é o **hub unificado** do ecossistema (ver `videoprodutor/docs/01`). |
+| **videoprodutor** | 🎯 **"O Produtor / Orquestrador".** Entra **um link/fonte** → sai **plano + execuçêo** de um vídeo profissional, ponta a ponta. Nêo refaz render/geraçêo: **coordena as peças que já existem** (planejamento, direçêo, prompt, imagem, voz, render) numa linha de montagem, com **Remotion** como motor unificado (camada cinema do pixflow + 54 componentes do remotion-templates). O próprio README diz: *"~11 skills e 6 motores de vídeo espalhados, ~70% da fábrica já existe"* — é o **hub unificado** do ecossistema (ver `videoprodutor/docs/01`). |
 
 > ⚠️ **Overlap importante:** o `videoprodutor` já é a tentativa de hub/orquestraçêo de
 > vídeo. Qualquer trabalho de "fila/UI unificada" deve **partir dele**, nêo competir.
@@ -60,14 +60,14 @@
 
 | Projeto | O que é |
 |---|---|
-| **fontefilm** (o "fontfilm" citado) | 🎬 **Diretor de cARCKHÉ IA, local.** texto + estilo → roteiro (3 atos) → bíblia (personagens/locações/paleta) → decupagem (plano+câmera por painel) → imagens → narraçêo → montagem → **vídeo final** (estilo quadrinhos; teoria de transições do Scott McCloud). O "cérebro de direçêo" é o diferencial. |
+| **fontefilm** (o "fontfilm" citado) | 🎬 **Diretor de cinema IA, local.** texto + estilo → roteiro (3 atos) → bíblia (personagens/locações/paleta) → decupagem (plano+câmera por painel) → imagens → narraçêo → montagem → **vídeo final** (estilo quadrinhos; teoria de transições do Scott McCloud). O "cérebro de direçêo" é o diferencial. |
 | **remotion** / **remotion-templates** / **remotion-test** | Motor/templates de vídeo em **React (Remotion)** — "Remotion Templates by RVE", 54 componentes; base de render do `videoprodutor`. |
 
 ## D) Cursos sobre criaçêo de vídeo/imagem (educacionais, ARCKHÉ AI — NêO sêo ferramentas)
 
 | Projeto | O que é |
 |---|---|
-| **promptfilmes** | 📚 Curso **"Prompt Director — Imagens e CARCKHÉ com IA"**: prompts visuais p/ Midjourney v7, Sora 2, Veo 3, Runway Gen-4, Flux, Nano Banana, Seedance 2, Kling 2.5… 4 trilhas, 19 módulos, 24 páginas. [https://linnoff88-dev.github.io/arckhe-mkivideos/arckhe-promptfilmes](https://linnoff88-dev.github.io/arckhe-mkivideos/arckhe-/) |
+| **promptfilmes** | 📚 Curso **"Prompt Director — Imagens e Cinema com IA"**: prompts visuais p/ Midjourney v7, Sora 2, Veo 3, Runway Gen-4, Flux, Nano Banana, Seedance 2, Kling 2.5… 4 trilhas, 19 módulos, 24 páginas. [https://linnoff88-dev.github.io/arckhe-mkivideos/arckhe-promptfilmes](https://linnoff88-dev.github.io/arckhe-mkivideos/) |
 | **fpfilmv1** | 📚 Curso **"Freepik Film \| ARCKHÉ AI"** — trilhas 1–6 sobre fazer filme com as ferramentas de IA da Freepik. |
 
 ## E) Projetos de trabalho / marketing (geram vídeo como entregável)

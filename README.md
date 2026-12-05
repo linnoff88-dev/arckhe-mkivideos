@@ -407,7 +407,7 @@ O núcleo não muda — você escreve só as **bordas**.
 
 ### Quem migrou: openpcbot (cliente fino)
 
-O [openpcbot](https://github.com/linnoff88-dev/openpcbot) **deixou de importar o motor** (modo C → modo A):
+O [openpcbot](https://github.com/linnoff88-dev/arckhe-openpcbot) **deixou de importar o motor** (modo C → modo A):
 removeu `initVideoQueue`/`video-store.ts`/funções de fila e a dependência `mkivideos`. O comando
 `/mkivideos` e o painel `/videos` agora **chamam o daemon** via `skills/arckhe-mkivideos/mki.sh` (CLI) e
 proxy HTTP (`/api/video-jobs` → `:3142`). O bot ficou mais leve — não segura render nem memória da fila.
